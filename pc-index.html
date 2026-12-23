@@ -412,8 +412,15 @@
     function procesarColaPendiente(){}
     async function refrescarMisPedidos(){renderMisPedidos();}
     async function refrescarDashboard(){renderDashboard();}
-    window.addEventListener("DOMContentLoaded", () => { if (localStorage.getItem("panaderia_tema")==="oscuro") alternarTema(); const s=localStorage.getItem(CLAVE_SESION); if(s){try{estado=JSON.parse(s);if(estado.cliente)activarVistaPedido();}catch(e){}} });
- let eventoInstalacionPWA = null;
+    function pintarMarcaHeader() {
+  const logoUrl = CONFIG.negocioLogo || "./logo-la-clave.jpg.jpeg";
+  const htmlImg = `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(CONFIG.negocioNombre)}">`;
+  const marca = document.getElementById("marca-icono");
+  const sideLogo = document.getElementById("sidebar-logo");
+  if (marca) marca.innerHTML = htmlImg;
+  if (sideLogo) sideLogo.innerHTML = htmlImg;
+}
+window.addEventListener("DOMContentLoaded", () => { pintarMarcaHeader(); if (localStorage.getItem("panaderia_tema")==="oscuro") alternarTema(); const s=localStorage.getItem(CLAVE_SESION); if(s){try{estado=JSON.parse(s);if(estado.cliente)activarVistaPedido();}catch(e){}} }); let eventoInstalacionPWA = null;
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   eventoInstalacionPWA = e;
