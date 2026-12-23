@@ -71,7 +71,7 @@
     }
     body.sin-sesion .sidebar-pc, body.sin-sidebar .sidebar-pc { display: none; }
     .sidebar-logo { width: 48px; height: 48px; border-radius: 50%; background: #241914; border: 2px solid var(--dorado); display: grid; place-items: center; overflow: hidden; }
-    .sidebar-logo img, .marca-icono img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+    .sidebar-logo img, .marca-icono img { width: 100%; height: 100%; object-fit: contain; width:100%; height:100%; object-fit:cover; display:block; }
     .sidebar-nav { display: flex; flex-direction: column; gap: 6px; width: 100%; flex: 1; }
     .sidebar-btn { width: 100%; border: 1px solid transparent; background: transparent; color: #C9BCAE; border-radius: 10px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
     .sidebar-btn.activo { background: rgba(229, 169, 76, 0.18); color: var(--dorado); border-color: rgba(229, 169, 76, 0.45); }
@@ -206,10 +206,8 @@
 
   <main class="container">
     <section id="vista-login" class="card" style="max-width:440px; margin:44px auto; text-align:center;">
-  <div style="width:92px; height:92px; margin:0 auto 10px; border-radius:50%; background:#241914; border:2px solid var(--dorado); display:grid; place-items:center; overflow:hidden;">
-<img id="login-logo-img" src="./logo-oscuro-1.jpg" alt="La Clave — Expendio de Pan" style="width:100%; height:100%; object-fit:contain; padding:4px;" />  </div>
-  <div style="font-size:1.15rem; font-weight:900;">La Clave — Expendio de Pan</div>
-  <div style="font-size:0.84rem; color:var(--dorado); font-style:italic; margin-bottom:14px;">“Pan con sabor y buen tumbao”</div>
+<div style="width:92px; height:92px; margin:0 auto 10px; border-radius:50%; border:2px solid var(--dorado); display:grid; place-items:center; overflow:hidden;"><img id="login-logo-img" src="./logo-oscuro-1.jpg" alt="La Clave — Expendio de Pan" style="width:100%; height:100%; object-fit:contain; padding:4px;" />  </div>
+<img id="login-logo-img" src="./logo-oscuro-1.jpg" alt="La Clave — Expendio de Pan" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08);" />  <div style="font-size:0.84rem; color:var(--dorado); font-style:italic; margin-bottom:14px;">“Pan con sabor y buen tumbao”</div>
   <div class="card-titulo" style="justify-content:flex-start; margin-bottom:4px;">Acceso de Cliente</div>
   <p style="font-size:0.82rem; color:var(--muted); text-align:left; margin-bottom:12px;">Ingresa tu usuario y contraseña</p>
   <div id="login-error" class="alerta alerta-err" style="position:static; margin-bottom:12px;"></div>
@@ -415,15 +413,14 @@
     async function refrescarDashboard(){renderDashboard();}
     function obtenerLogoTemaActual() {
   const esOscuro = document.body.classList.contains("modo-oscuro");
-  if (esOscuro) {
-    return CONFIG.negocioLogoOscuro || "./logo-oscuro-1.jpg";
-  }
-  return CONFIG.negocioLogoClaro || "./logo-claro-1.jpg";
+  return esOscuro
+    ? (CONFIG.negocioLogoOscuro || "./logo-oscuro-1.jpg")
+    : (CONFIG.negocioLogoClaro || "./logo-claro-1.jpg");
 }
 
 function pintarMarcaHeader() {
   const logoUrl = obtenerLogoTemaActual();
-  const htmlImg = `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(CONFIG.negocioNombre)}">`;
+  const htmlImg = `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(CONFIG.negocioNombre)}" style="width:100%; height:100%; object-fit:cover; display:block;">`;
 
   const marca = document.getElementById("marca-icono");
   const sideLogo = document.getElementById("sidebar-logo");
@@ -431,7 +428,12 @@ function pintarMarcaHeader() {
 
   if (marca) marca.innerHTML = htmlImg;
   if (sideLogo) sideLogo.innerHTML = htmlImg;
-  if (loginLogo) loginLogo.src = logoUrl;
+  if (loginLogo) {
+    loginLogo.src = logoUrl;
+    loginLogo.style.width = "100%";
+    loginLogo.style.height = "100%";
+    loginLogo.style.objectFit = "cover";loginLogo.style.transform = "scale(1.08)";
+  }
 }
 window.addEventListener("DOMContentLoaded", () => { pintarMarcaHeader(); if (localStorage.getItem("panaderia_tema")==="oscuro") alternarTema(); const s=localStorage.getItem(CLAVE_SESION); if(s){try{estado=JSON.parse(s);if(estado.cliente)activarVistaPedido();}catch(e){}} }); let eventoInstalacionPWA = null;
 window.addEventListener("beforeinstallprompt", (e) => {
