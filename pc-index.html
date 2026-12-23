@@ -207,7 +207,8 @@
   <main class="container">
     <section id="vista-login" class="card" style="max-width:440px; margin:44px auto; text-align:center;">
 <div style="width:92px; height:92px; margin:0 auto 10px; border-radius:50%; border:2px solid var(--dorado); display:grid; place-items:center; overflow:hidden;">
-<img id="login-logo-img" src="./logo-oscuro-1.jpg" alt="La Clave — Expendio de Pan" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08);" />  <div style="font-size:0.84rem; color:var(--dorado); font-style:italic; margin-bottom:14px;">“Pan con sabor y buen tumbao”</div>
+  <img id="login-logo-img" src="./logo-oscuro-1.jpg" alt="La Clave — Expendio de Pan" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08);" />
+</div>
   <div class="card-titulo" style="justify-content:flex-start; margin-bottom:4px;">Acceso de Cliente</div>
   <p style="font-size:0.82rem; color:var(--muted); text-align:left; margin-bottom:12px;">Ingresa tu usuario y contraseña</p>
   <div id="login-error" class="alerta alerta-err" style="position:static; margin-bottom:12px;"></div>
@@ -373,8 +374,7 @@
     function fechaHoyISO() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
     function mostrarToast(msg, tipo) { const t = document.getElementById("toast-notificacion"); document.getElementById("toast-texto").textContent = msg; t.className = "alerta visible " + (tipo === "ok" ? "alerta-ok" : "alerta-err"); setTimeout(ocultarToast, 3500); }
     function ocultarToast() { document.getElementById("toast-notificacion").classList.remove("visible"); }
-function alternarTema() { const osc = document.body.classList.toggle("modo-oscuro"); document.getElementById("btn-tema").textContent = osc ? "☀️ Claro" : "🌙 Oscuro"; localStorage.setItem("panaderia_tema", osc ? "oscuro" : "claro"); pintarMarcaHeader(); }    function alternarRail() { document.body.classList.toggle("rail-oculto"); }
-    function mostrarVistaInicio() { document.body.classList.add("sin-rail"); ["vista-pedido","vista-mis-pedidos","vista-dashboard"].forEach(id=>document.getElementById(id).classList.add("oculto")); document.getElementById("vista-inicio").classList.remove("oculto"); renderVistaInicio(); }
+    function alternarTema() { const osc = document.body.classList.toggle("modo-oscuro"); document.getElementById("btn-tema").textContent = osc ? "☀️ Claro" : "🌙 Oscuro"; localStorage.setItem("panaderia_tema", osc ? "oscuro" : "claro"); pintarMarcaHeader(); }    function mostrarVistaInicio() { document.body.classList.add("sin-rail"); ["vista-pedido","vista-mis-pedidos","vista-dashboard"].forEach(id=>document.getElementById(id).classList.add("oculto")); document.getElementById("vista-inicio").classList.remove("oculto"); renderVistaInicio(); }
     function mostrarVistaPedido() { document.body.classList.remove("sin-rail"); ["vista-inicio","vista-mis-pedidos","vista-dashboard"].forEach(id=>document.getElementById(id).classList.add("oculto")); document.getElementById("vista-pedido").classList.remove("oculto"); renderCatalogo(); actualizarTotales(); }
     function abrirMisPedidos() { document.body.classList.add("sin-rail"); ["vista-inicio","vista-pedido","vista-dashboard"].forEach(id=>document.getElementById(id).classList.add("oculto")); document.getElementById("vista-mis-pedidos").classList.remove("oculto"); renderMisPedidos(); }
     function alternarMisPedidos() { document.getElementById("vista-mis-pedidos").classList.contains("oculto") ? abrirMisPedidos() : mostrarVistaPedido(); }
