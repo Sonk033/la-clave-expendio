@@ -3,7 +3,8 @@ export const CONFIG = {
   negocioSubtitulo: "Pan con sabor y buen tumbao",
   negocioEslogan: "Pan con sabor y buen tumbao",
   negocioIcono: "🥖",
-  negocioLogo: "../logo-la-clave.jpg.jpeg",
+  negocioLogo: "./logo-oscuro-1.jpg",
+  negocioLogoClaro: "./logo-claro-1.jpg"
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbyqipMaXrWCbqWyhKBm60cfSkly01L98oEqXBKyA6huAjbbL32jbCgoC5Rm1oy_bfkZ/exec",
   whatsappTelefono: "5215577502721",
   monedaCodigo: "MXN"
