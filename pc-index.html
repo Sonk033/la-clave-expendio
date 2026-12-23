@@ -374,10 +374,39 @@
     function mostrarToast(msg, tipo) { const t = document.getElementById("toast-notificacion"); document.getElementById("toast-texto").textContent = msg; t.className = "alerta visible " + (tipo === "ok" ? "alerta-ok" : "alerta-err"); setTimeout(ocultarToast, 3500); }
     function ocultarToast() { document.getElementById("toast-notificacion").classList.remove("visible"); }
     function alternarTema() { const osc = document.body.classList.toggle("modo-oscuro"); document.getElementById("btn-tema").textContent = osc ? "☀️ Claro" : "🌙 Oscuro"; localStorage.setItem("panaderia_tema", osc ? "oscuro" : "claro"); pintarMarcaHeader(); }    function mostrarVistaInicio() { document.body.classList.add("sin-rail"); ["vista-pedido","vista-mis-pedidos","vista-dashboard"].forEach(id=>document.getElementById(id).classList.add("oculto")); document.getElementById("vista-inicio").classList.remove("oculto"); renderVistaInicio(); }
-    function mostrarVistaPedido() { document.body.classList.remove("sin-rail"); ["vista-inicio","vista-mis-pedidos","vista-dashboard"].forEach(id=>document.getElementById(id).classList.add("oculto")); document.getElementById("vista-pedido").classList.remove("oculto"); renderCatalogo(); actualizarTotales(); }
-    function abrirMisPedidos() { document.body.classList.add("sin-rail"); ["vista-inicio","vista-pedido","vista-dashboard"].forEach(id=>document.getElementById(id).classList.add("oculto")); document.getElementById("vista-mis-pedidos").classList.remove("oculto"); renderMisPedidos(); }
-    function alternarMisPedidos() { document.getElementById("vista-mis-pedidos").classList.contains("oculto") ? abrirMisPedidos() : mostrarVistaPedido(); }
-    function alternarDashboard() { if (!estado.esAdmin) return; document.body.classList.add("sin-rail"); ["vista-inicio","vista-pedido","vista-mis-pedidos"].forEach(id=>document.getElementById(id).classList.add("oculto")); document.getElementById("vista-dashboard").classList.remove("oculto"); renderDashboard(); }
+    function mostrarVistaInicio() {
+  document.body.classList.add("sin-rail");
+  ["vista-inicio", "vista-pedido", "vista-mis-pedidos", "vista-dashboard"]
+    .forEach(id => document.getElementById(id)?.classList.add("oculto"));
+  document.getElementById("vista-inicio")?.classList.remove("oculto");
+  if (typeof renderVistaInicio === "function") renderVistaInicio();
+}
+
+function mostrarVistaPedido() {
+  document.body.classList.remove("sin-rail");
+  ["vista-inicio", "vista-pedido", "vista-mis-pedidos", "vista-dashboard"]
+    .forEach(id => document.getElementById(id)?.classList.add("oculto"));
+  document.getElementById("vista-pedido")?.classList.remove("oculto");
+  if (typeof renderCatalogo === "function") renderCatalogo();
+  if (typeof actualizarTotales === "function") actualizarTotales();
+}
+
+function abrirMisPedidos() {
+  document.body.classList.add("sin-rail");
+  ["vista-inicio", "vista-pedido", "vista-mis-pedidos", "vista-dashboard"]
+    .forEach(id => document.getElementById(id)?.classList.add("oculto"));
+  document.getElementById("vista-mis-pedidos")?.classList.remove("oculto");
+  if (typeof renderMisPedidos === "function") renderMisPedidos();
+}
+
+function alternarDashboard() {
+  if (!estado.esAdmin) return;
+  document.body.classList.add("sin-rail");
+  ["vista-inicio", "vista-pedido", "vista-mis-pedidos", "vista-dashboard"]
+    .forEach(id => document.getElementById(id)?.classList.add("oculto"));
+  document.getElementById("vista-dashboard")?.classList.remove("oculto");
+  if (typeof renderDashboard === "function") renderDashboard();
+}
     function cambiarTabAdmin(tab) { ["pedidos","catalogo","clientes"].forEach(t => { document.getElementById("admin-panel-"+t).classList.toggle("oculto", t!==tab); document.getElementById("tab-admin-"+t).className = "btn " + (t===tab?"btn-primario":"btn-secundario"); }); if (tab==="catalogo") renderAdminCatalogo(); if (tab==="clientes") renderAdminClientes(); }
     function onNotaInput() { estado.notas = document.getElementById("notas-pedido").value || ""; document.getElementById("nota-contador").textContent = estado.notas.length + "/200"; guardarBorrador(); }
     function guardarBorrador() { if (estado.cliente) localStorage.setItem(CLAVE_SESION, JSON.stringify(estado)); }
