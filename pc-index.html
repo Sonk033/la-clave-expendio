@@ -171,7 +171,8 @@
         </div>
       </div>
       <div class="header-acciones">
-        <button type="button" id="btn-instalar-app" class="btn btn-tema oculto" onclick="instalarApp()">📱 Instalar App</button>
+        <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
+<button type="button" id="btn-instalar-app" class="btn btn-tema oculto" onclick="instalarApp()">📱 Instalar App</button>
         <div id="sesion-controles" class="oculto" style="display:flex; align-items:center; gap:6px;">
           <button type="button" id="btn-mis-pedidos" class="btn btn-tema" onclick="alternarMisPedidos()">📜 Mis Pedidos</button>
           <button type="button" id="btn-dashboard" class="btn btn-tema oculto" onclick="alternarDashboard()">📊 Dashboard</button>
@@ -412,8 +413,7 @@
     async function refrescarMisPedidos(){renderMisPedidos();}
     async function refrescarDashboard(){renderDashboard();}
     window.addEventListener("DOMContentLoaded", () => { if (localStorage.getItem("panaderia_tema")==="oscuro") alternarTema(); const s=localStorage.getItem(CLAVE_SESION); if(s){try{estado=JSON.parse(s);if(estado.cliente)activarVistaPedido();}catch(e){}} });
-  </script>
-  let eventoInstalacionPWA = null;
+ let eventoInstalacionPWA = null;
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   eventoInstalacionPWA = e;
@@ -463,6 +463,7 @@ function aceptarYCerrarLegal() {
   const chk = document.getElementById("check-acepto-legal");
   if (chk) chk.checked = true;
   cerrarModalLegal();
-}
+} 
+  </script>
 </body>
 </html>
