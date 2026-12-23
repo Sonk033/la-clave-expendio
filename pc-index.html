@@ -15,220 +15,217 @@
       --crema: #F5EFE6;
       --crema-suave: #EBE2D5;
       --superficie: #FFFDF9;
-      --superficie-hover: #F2EAE0;
-      --campo-deshab: #EBE2D5;
       --borde: #D8CBB9;
-      --divisor-suave: #E6DBD0;
       --texto: #1A1715;
       --muted: #66584C;
-      --verde: #1ea653;
-      --verde-oscuro: #157a3c;
-      --rojo: #b42318;
       --sombra-card: rgba(26, 23, 21, 0.08);
-      --activo-bg: #FFF6EA;
-      --activo-sombra: rgba(229, 169, 76, 0.28);
       --header-bg: #1A1715;
       --header-bg-alt: #241914;
       --header-texto: #F5EFE6;
-      --sidebar-pc: 84px;
-      --rail-pc: 300px;
     }
+
     body.modo-oscuro {
       --crema: #1A1715;
       --crema-suave: #241914;
       --superficie: #221A16;
-      --superficie-hover: #2C221D;
-      --campo-deshab: #261E1A;
       --borde: #3A2E27;
-      --divisor-suave: #312620;
       --texto: #F5EFE6;
       --muted: #B8AA9C;
-      --verde: #198754;
-      --verde-oscuro: #146c43;
-      --rojo: #f06d62;
       --sombra-card: rgba(0, 0, 0, 0.45);
-      --activo-bg: #2C2017;
       --header-bg: #14110F;
       --header-bg-alt: #1A1715;
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
       background: var(--crema);
       color: var(--texto);
       min-height: 100vh;
-      padding-left: var(--sidebar-pc);
-      padding-right: var(--rail-pc);
       padding-bottom: 24px;
     }
-    body.sin-sesion { padding-left: 0; padding-right: 0; }
-    body.rail-oculto, body.sin-rail { padding-right: 0; }
-    body.sin-sidebar { padding-left: 0; }
+
     .oculto { display: none !important; }
-    .sidebar-pc {
-      position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-pc);
-      background: var(--header-bg); border-right: 1px solid rgba(229, 169, 76, 0.25);
-      z-index: 36; display: flex; flex-direction: column; align-items: center; padding: 12px 6px; gap: 10px;
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, var(--header-bg) 0%, var(--header-bg-alt) 100%);
+      border-bottom: 2px solid var(--dorado);
+      color: var(--header-texto);
+      padding: 10px 20px;
     }
-    body.sin-sesion .sidebar-pc, body.sin-sidebar .sidebar-pc { display: none; }
-    .sidebar-logo { width: 48px; height: 48px; border-radius: 50%; background: #241914; border: 2px solid var(--dorado); display: grid; place-items: center; overflow: hidden; }
-    .sidebar-logo img, .marca-icono img { width: 100%; height: 100%; object-fit: contain; width:100%; height:100%; object-fit:cover; display:block; }
-    .sidebar-nav { display: flex; flex-direction: column; gap: 6px; width: 100%; flex: 1; }
-    .sidebar-btn { width: 100%; border: 1px solid transparent; background: transparent; color: #C9BCAE; border-radius: 10px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
-    .sidebar-btn.activo { background: rgba(229, 169, 76, 0.18); color: var(--dorado); border-color: rgba(229, 169, 76, 0.45); }
-    .sidebar-pie { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; padding-top: 8px; border-top: 1px solid rgba(229, 169, 76, 0.2); }
-    .sidebar-cli-tag { font-size: 0.65rem; font-weight: 800; color: #C9BCAE; }
-    header { position: sticky; top: 0; z-index: 30; background: linear-gradient(135deg, var(--header-bg) 0%, var(--header-bg-alt) 100%); border-bottom: 2px solid var(--dorado); color: var(--header-texto); padding: 10px 20px; }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .marca { display: flex; align-items: center; gap: 10px; }
-    .marca-icono { width: 40px; height: 40px; border-radius: 50%; background: #241914; border: 2px solid var(--dorado); display: grid; place-items: center; overflow: hidden; }
-    header h1 { font-size: 1.05rem; font-weight: 800; color: #F5EFE6; }
-    header p { font-size: 0.74rem; color: var(--dorado); font-style: italic; }
-    .header-acciones { display: flex; align-items: center; gap: 8px; }
-    #btn-mis-pedidos, #btn-dashboard { display: none !important; }
-    #nombre-cliente-header { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #F5EFE6; font-weight: 700; font-size: 0.78rem; }
-    .btn { border: none; border-radius: 8px; padding: 7px 12px; font-weight: 700; cursor: pointer; font-size: 0.8rem; text-decoration: none; }
-    .btn-tema, .btn-salir { background: rgba(245, 239, 230, 0.1); color: #F5EFE6; border: 1px solid rgba(229, 169, 76, 0.38); }
-    .btn-primario { background: var(--cafe); color: #FFFDF9; border: 1px solid rgba(229, 169, 76, 0.55); padding: 8px 15px; }
-    .btn-secundario { background: var(--crema-suave); color: var(--texto); border: 1px solid var(--borde); padding: 8px 13px; }
-    .btn-verde { background: var(--verde); color: #fff; }
-    .container { width: 100%; margin: 14px auto 20px; padding: 0 18px; }
-    .card { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; box-shadow: 0 2px 10px var(--sombra-card); }
-    .card-titulo { font-size: 0.98rem; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .grid-datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .campo label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .campo input, .campo select { width: 100%; padding: 8px 10px; border: 1px solid var(--borde); border-radius: 8px; background: var(--crema); color: var(--texto); }
-    .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .filtros input[type="search"] { flex: 1; min-width: 220px; padding: 7px 11px; border: 1px solid var(--borde); border-radius: 8px; background: var(--crema); color: var(--texto); }
-    .catalogo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .pan-card { border: 1px solid var(--borde); border-radius: 12px; background: var(--crema); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
-    .pan-card.con-cantidad { background: var(--activo-bg); border-color: var(--dorado); }
-    .vitrina-media { position: relative; width: 100%; height: 118px; background: var(--superficie); overflow: hidden; }
-    .pan-foto { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
-    .vitrina-cuerpo { padding: 9px 10px 4px; display: flex; flex-direction: column; gap: 6px; }
-    .controles-rapidos-wrap { padding: 0 10px 10px; }
-    .qty-box { display: flex; gap: 5px; }
-    .qty-btn { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); font-weight: 800; cursor: pointer; }
-    .qty-input { flex: 1; height: 30px; text-align: center; border: 1px solid var(--borde); border-radius: 7px; background: var(--superficie); color: var(--texto); }
-    .qty-rapidos { display: flex; gap: 5px; margin-top: 6px; }
-    .qty-chip-btn { flex: 1; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--borde); background: var(--superficie); color: var(--muted); font-size: 0.7rem; font-weight: 800; cursor: pointer; }
-    .amazon-rail { position: fixed; top: 0; right: 0; bottom: 0; width: var(--rail-pc); background: var(--superficie); border-left: 1px solid var(--borde); z-index: 35; display: flex; flex-direction: column; transition: transform 0.2s ease; }
-    body.rail-oculto .amazon-rail, body.sin-rail .amazon-rail { transform: translateX(100%); }
-    .amazon-rail-top { padding: 16px 14px 12px; border-bottom: 1px solid var(--borde); background: var(--header-bg); color: #F5EFE6; }
-    .amazon-rail-subtotal { font-size: 1.15rem; font-weight: 900; color: var(--dorado); }
-    .amazon-rail-lista { flex: 1; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
-    .amazon-rail-item { padding: 8px 10px; border-radius: 9px; border: 1px solid var(--borde); background: var(--crema); display: flex; align-items: center; gap: 8px; }
-    .amazon-rail-pie { padding: 12px 14px 14px; border-top: 1px solid var(--borde); display: flex; flex-direction: column; gap: 8px; }
-    .dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .dash-kpi { border: 1px solid var(--borde); border-top: 3px solid var(--cafe); border-radius: 10px; background: var(--crema); padding: 12px 14px; }
-    .dash-kpi-val { font-size: 1.25rem; font-weight: 900; margin-top: 4px; }
-    .tabla-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--borde); border-radius: 10px; }
-    table.dash-tabla { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    table.dash-tabla th, table.dash-tabla td { padding: 9px 12px; border-bottom: 1px solid var(--divisor-suave); text-align: left; white-space: nowrap; }
-    table.dash-tabla th { background: var(--crema-suave); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; }
-    .num-der { text-align: right !important; }
-    .inicio-hero { background: linear-gradient(135deg, var(--header-bg) 0%, var(--header-bg-alt) 100%); color: #F5EFE6; border: 1px solid rgba(229, 169, 76, 0.35); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .inicio-grid-modulos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .inicio-modulo-card { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .inicio-inferior-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
-    .modal-fondo { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .marca-icono {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #241914;
+      border: 2px solid var(--dorado);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .marca-icono img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    header h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #F5EFE6;
+    }
+    header p {
+      font-size: 0.74rem;
+      color: var(--dorado);
+      font-style: italic;
+    }
+    .header-acciones {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Botones */
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+    .btn-tema {
+      background: rgba(245, 239, 230, 0.1);
+      color: #F5EFE6;
+      border: 1px solid rgba(229, 169, 76, 0.38);
+    }
+    .btn-primario {
+      background: var(--cafe);
+      color: #FFFDF9;
+      border: 1px solid rgba(229, 169, 76, 0.55);
+      padding: 8px 15px;
+    }
+    .btn-secundario {
+      background: var(--crema-suave);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      padding: 8px 13px;
+    }
+
+    /* Contenedor y Login */
+    .container {
+      width: 100%;
+      margin: 14px auto 20px;
+      padding: 0 18px;
+    }
+    .card {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px var(--sombra-card);
+    }
+    .card-titulo {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+    .campo label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .campo input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      background: var(--crema);
+      color: var(--texto);
+    }
+
+    /* Modales Legales */
+    .modal-fondo {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
     .modal-fondo.abierto { display: flex; }
-    .modal-caja { background: var(--superficie); color: var(--texto); border: 1px solid var(--borde); border-radius: 12px; max-width: 980px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 18px; }
-    .alerta { position: fixed; top: 62px; left: calc(var(--sidebar-pc) + 16px); right: calc(var(--rail-pc) + 16px); max-width: 540px; margin: 0 auto; padding: 10px 14px; border-radius: 11px; z-index: 48; display: none; }
-    .alerta.visible { display: block; }
-    .alerta-ok { background: #ecfdf3; color: #067647; border: 1px solid #86efac; }
-    .alerta-err { background: #fef3f2; color: #b42318; border: 1px solid #fca5a5; }
-    #ticket-simple { display: none; }
-    @media print {
-      @page { size: letter landscape; margin: 6mm; }
-      header, .sidebar-pc, .amazon-rail, .container, .modal-fondo, .alerta { display: none !important; }
-      #ticket-simple { display: block !important; color: #000 !important; }
+    .modal-caja {
+      background: var(--superficie);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+      line-height: 1.55;
     }
-    /* DISEÑO INICIO - CENTRO DE OPERACIONES COMPLETO */
-.inicio-contenedor { max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; font-family: inherit; color: #fff; }
-.inicio-hero { background: linear-gradient(135deg, rgba(38,26,18,0.95), rgba(20,15,11,0.98)), radial-gradient(circle at 80% 20%, rgba(217,155,67,0.12), transparent); border: 1px solid rgba(217,155,67,0.15); border-radius: 16px; padding: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; position: relative; overflow: hidden; }
-.inicio-hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(217,155,67,0.02) 1px, transparent 1px); background-size: 16px 16px; pointer-events: none; }
-.inicio-hero-text h1 { font-size: 28px; font-weight: 700; margin: 0 0 6px; color: #ffffff; }
-.inicio-hero-text p { font-size: 14px; opacity: 0.75; margin: 0 0 16px; }
-.inicio-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.inicio-pill { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 30px; font-size: 12px; color: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 6px; }
-.inicio-pill.success { background: rgba(46,125,50,0.12); border-color: rgba(76,175,80,0.3); color: #81c784; }
-.inicio-hero-actions { display: flex; gap: 12px; align-items: center; z-index: 1; }
-.btn-hero-primary { background: #c8643c; color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s ease; }
-.btn-hero-primary:hover { background: #d9531e; transform: translateY(-1px); }
-.btn-hero-sec { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 12px 20px; border-radius: 10px; font-weight: 500; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s ease; }
-.btn-hero-sec:hover { background: rgba(255,255,255,0.1); }
-.inicio-kpis-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.inicio-kpi-card { background: rgba(26,23,21,0.6); border: 1px solid rgba(217,155,67,0.12); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; }
-.kpi-card-header { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.6); display: flex; justify-content: space-between; align-items: center; }
-.kpi-card-value { font-size: 26px; font-weight: 700; color: #fff; margin: 10px 0 4px; }
-.kpi-card-value.destacado { color: #d99b43; }
-.kpi-card-footer { font-size: 12px; color: rgba(255,255,255,0.45); }
-.inicio-split-grid { display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 20px; }
-.inicio-panel-box { background: rgba(26,23,21,0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
-.inicio-panel-head { display: flex; justify-content: space-between; align-items: center; }
-.inicio-panel-head h3 { font-size: 16px; font-weight: 600; margin: 0; color: #f5f5f5; }
-.inicio-panel-link { font-size: 12px; color: #d99b43; cursor: pointer; }
-.inicio-panel-link:hover { text-decoration: underline; }
-.table-inicio { width: 100%; border-collapse: collapse; }
-.table-inicio th { text-align: left; padding: 10px 12px; font-size: 11px; text-transform: uppercase; color: rgba(255,255,255,0.4); border-bottom: 1px solid rgba(255,255,255,0.08); }
-.table-inicio td { padding: 12px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04); }
-.table-inicio tr:hover td { background: rgba(255,255,255,0.02); }
-.btn-tabla-accion { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.15s; }
-.btn-tabla-accion:hover { background: rgba(217,155,67,0.15); border-color: #d99b43; }
-.alerta-box { background: rgba(217,155,67,0.06); border: 1px solid rgba(217,155,67,0.2); border-radius: 10px; padding: 14px; }
-.alerta-box h4 { margin: 0 0 6px; font-size: 13px; color: #d99b43; display: flex; align-items: center; gap: 6px; }
-.alerta-box p { margin: 0 0 8px; font-size: 12px; opacity: 0.8; }
-.alerta-box a { font-size: 11px; color: #d99b43; text-decoration: underline; cursor: pointer; }
-.ranking-lista { display: flex; flex-direction: column; gap: 12px; }
-.ranking-item { display: flex; flex-direction: column; gap: 4px; }
-.ranking-info { display: flex; justify-content: space-between; font-size: 12px; }
-.ranking-bar-bg { height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
-.ranking-bar-fill { height: 100%; background: #d99b43; border-radius: 3px; }
-.acciones-rapidas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-@media (max-width: 1024px) {
-  .inicio-kpis-grid { grid-template-columns: repeat(2, 1fr); }
-  .inicio-split-grid { grid-template-columns: 1fr; }
-}
-    body.tema-claro .inicio-contenedor,
-body.light .inicio-contenedor,
-[data-tema="claro"] .inicio-contenedor {
-  color: #1f1916;
-}
 
-body.tema-claro .inicio-kpi-card,
-body.tema-claro .inicio-panel-box,
-body.light .inicio-kpi-card,
-body.light .inicio-panel-box {
-  background: rgba(255, 252, 247, 0.92);
-  border-color: rgba(140, 92, 42, 0.22);
-  color: #1f1916;
-}
-
-body.tema-claro .kpi-card-value,
-body.tema-claro .inicio-panel-head h3,
-body.tema-claro .table-inicio td,
-body.light .kpi-card-value,
-body.light .inicio-panel-head h3,
-body.light .table-inicio td {
-  color: #1f1916;
-}
+    /* Notificaciones */
+    .alerta {
+      position: fixed;
+      top: 62px;
+      left: 16px;
+      right: 16px;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      border-radius: 11px;
+      z-index: 48;
+      display: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .alerta.visible { display: block; }
+    .alerta-ok {
+      background: #ecfdf3;
+      color: #067647;
+      border: 1px solid #86efac;
+    }
+    .alerta-err {
+      background: #fef3f2;
+      color: #b42318;
+      border: 1px solid #fca5a5;
+    }
   </style>
 </head>
-<body class="sin-sesion">
-  <aside id="sidebar-pc" class="sidebar-pc" aria-label="Navegación lateral">
-    <div class="sidebar-logo" id="sidebar-logo">🥖</div>
-    <nav class="sidebar-nav">
-      <button type="button" id="side-nav-inicio" class="sidebar-btn activo" onclick="mostrarVistaInicio()"><span>🏠</span><span>Inicio</span></button>
-      <button type="button" id="side-nav-pedido" class="sidebar-btn" onclick="mostrarVistaPedido()"><span>🥖</span><span>Hacer Pedido</span></button>
-      <button type="button" id="side-nav-historial" class="sidebar-btn" onclick="abrirMisPedidos()"><span>🕒</span><span>Historial</span></button>
-      <button type="button" id="side-nav-panel" class="sidebar-btn oculto" onclick="alternarDashboard()"><span>📊</span><span>Panel</span></button>
-      <button type="button" id="side-nav-ticket" class="sidebar-btn" onclick="abrirTicketSimple()"><span>🧾</span><span>Ticket</span></button>
-    </nav>
-    <div class="sidebar-pie">
-      <span id="sidebar-cli-tag" class="sidebar-cli-tag">CLI</span>
-      <button type="button" class="sidebar-btn" onclick="cerrarSesion()"><span>↪</span><span>Salir</span></button>
-    </div>
-  </aside>
+<body>
 
   <header>
     <div class="header-inner">
@@ -241,502 +238,220 @@ body.light .table-inicio td {
       </div>
       <div class="header-acciones">
         <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
-<button type="button" id="btn-instalar-app" class="btn btn-tema" onclick="instalarApp()">📲 Instalar App</button>        <div id="sesion-controles" class="oculto" style="display:flex; align-items:center; gap:6px;">
-          <button type="button" id="btn-mis-pedidos" class="btn btn-tema" onclick="alternarMisPedidos()">📜 Mis Pedidos</button>
-          <button type="button" id="btn-dashboard" class="btn btn-tema oculto" onclick="alternarDashboard()">📊 Dashboard</button>
-          <button type="button" id="btn-toggle-rail" class="btn btn-tema" onclick="alternarRail()">🛒 Ocultar</button>
-          <span id="nombre-cliente-header"></span>
-          <button type="button" class="btn btn-salir" onclick="cerrarSesion()">Salir</button>
-        </div>
+        <button type="button" id="btn-instalar-app" class="btn btn-tema" onclick="instalarApp()">📲 Instalar App</button>
       </div>
     </div>
   </header>
 
-  <aside id="amazon-rail" class="amazon-rail oculto" aria-label="Resumen del pedido">
-    <div class="amazon-rail-top">
-      <div style="font-weight:800; margin-bottom:8px;">Resumen del Pedido</div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline;">
-        <div class="amazon-rail-subtotal" id="rail-subtotal">$0.00 MXN</div>
-        <div id="rail-piezas" style="font-size:0.74rem; color:#C9BCAE;">0 piezas</div>
-      </div>
-    </div>
-    <div id="rail-lista" class="amazon-rail-lista"></div>
-    <div class="amazon-rail-pie">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <button type="button" class="btn btn-secundario" onclick="abrirTicketSimple()">🧾 Ver Ticket</button>
-        <button type="button" id="rail-btn-vaciar" class="btn btn-secundario" onclick="vaciarCarritoConConfirmacion()">🗑 Limpiar</button>
-      </div>
-      <button type="button" id="rail-btn-enviar" class="btn btn-verde" style="width:100%;" onclick="enviarPedidoWhatsApp()">💬 Enviar Pedido por WhatsApp</button>
-    </div>
-  </aside>
-
-  <div id="toast-notificacion" class="alerta" onclick="ocultarToast()"><span id="toast-texto"></span></div>
+  <div id="toast-notificacion" class="alerta" onclick="ocultarToast()">
+    <span id="toast-texto"></span>
+  </div>
 
   <main class="container">
     <section id="vista-login" class="card" style="max-width:440px; margin:44px auto; text-align:center;">
-<div style="width:92px; height:92px; margin:0 auto 10px; border-radius:50%; border:2px solid var(--dorado); display:grid; place-items:center; overflow:hidden;">
-  <img id="login-logo-img" src="./logo-oscuro-1.jpg" alt="La Clave — Expendio de Pan" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08);" />
-</div>
-  <div class="card-titulo" style="justify-content:flex-start; margin-bottom:4px;">Acceso de Cliente</div>
-  <p style="font-size:0.82rem; color:var(--muted); text-align:left; margin-bottom:12px;">Ingresa tu usuario y contraseña</p>
-  <div id="login-error" class="alerta alerta-err" style="position:static; margin-bottom:12px;"></div>
-  <form onsubmit="iniciarSesion(event)" style="text-align:left;">
-    <div class="campo" style="margin-bottom:12px;">
-      <label for="login-usuario">Usuario</label>
-      <input type="text" id="login-usuario" required autocomplete="username" />
-    </div>
-    <div class="campo" style="margin-bottom:12px;">
-      <label for="login-password">Contraseña</label>
-      <div style="position:relative; display:flex; align-items:center;">
-        <input type="password" id="login-password" required autocomplete="current-password" style="padding-right:38px;" />
-        <button type="button" aria-label="Mostrar u ocultar contraseña" onclick="alternarPassword()" style="position:absolute; right:8px; background:none; border:none; color:var(--muted); cursor:pointer; font-size:0.9rem;">👁</button>
+      <div style="width:92px; height:92px; margin:0 auto 10px; border-radius:50%; border:2px solid var(--dorado); display:grid; place-items:center; overflow:hidden;">
+        <img id="login-logo-img" src="./logo-oscuro-1.jpg" alt="La Clave — Expendio de Pan" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08);" />
       </div>
-    </div>
-    <label style="display:flex; gap:8px; font-size:0.8rem; margin-bottom:14px; line-height:1.35;">
-      <input type="checkbox" id="check-acepto-legal" required />
-      <span>He leído y acepto los <a href="#" onclick="abrirModalLegal('terminos'); return false;" style="color:var(--dorado); font-weight:700;">Términos de Uso</a> y el <a href="#" onclick="abrirModalLegal('privacidad'); return false;" style="color:var(--dorado); font-weight:700;">Aviso de Privacidad</a>.</span>
-    </label>
-    <button type="submit" id="btn-login" class="btn btn-primario" style="width:100%;">Entrar</button>
-  </form>
-  <div style="margin-top:14px; font-size:0.78rem; color:var(--dorado);">
-    <a href="#" onclick="abrirModalLegal('privacidad'); return false;" style="color:var(--dorado); text-decoration:underline;">Aviso de Privacidad</a>
-    ·
-    <a href="#" onclick="abrirModalLegal('terminos'); return false;" style="color:var(--dorado); text-decoration:underline;">Términos de Uso</a>
-  </div>
-</section>
-<section id="vista-inicio" class="vista-seccion oculto">
-  <div class="inicio-contenedor">
-    <div class="inicio-hero">
-      <div class="inicio-hero-text">
-        <h1 id="inicio-pc-saludo">¡Hola, Administrador Principal!</h1>
-        <p>Centro de Operación de Panadería · Horno encendido y turno activo.</p>
-        <div class="inicio-pills">
-          <span class="inicio-pill">🔥 Horno: Activo</span>
-          <span class="inicio-pill success">✓ Sincronizado con Google Sheets</span>
-          <span class="inicio-pill">📅 Miércoles, 23 de Diciembre de 2026</span>
+      <div class="card-titulo" style="margin-bottom:4px;">Acceso de Cliente</div>
+      <p style="font-size:0.82rem; color:var(--muted); text-align:left; margin-bottom:12px;">Ingresa tu usuario y contraseña</p>
+      <div id="login-error" class="alerta alerta-err" style="position:static; margin-bottom:12px;"></div>
+      <form onsubmit="iniciarSesion(event)" style="text-align:left;">
+        <div class="campo" style="margin-bottom:12px;">
+          <label for="login-usuario">Usuario</label>
+          <input type="text" id="login-usuario" required autocomplete="username" />
         </div>
-      </div>
-      <div class="inicio-hero-actions">
-        <button type="button" class="btn-hero-primary" onclick="mostrarVistaPedido()">🥖 NUEVO PEDIDO (+)</button>
-        <button type="button" class="btn-hero-sec" onclick="alternarDashboard()">📊 Panel de Control</button>
-      </div>
-    </div>
-
-    <div class="inicio-kpis-grid">
-      <div class="inicio-kpi-card">
-        <div class="kpi-card-header"><span>Pendientes de Entrega</span><span style="color:#81c784">●</span></div>
-        <div class="kpi-card-value" id="inicio-k-pendientes">0</div>
-        <div class="kpi-card-footer">✓ Todo entregado al corriente</div>
-      </div>
-      <div class="inicio-kpi-card">
-        <div class="kpi-card-header"><span>Pedidos del Día</span><span>📋</span></div>
-        <div class="kpi-card-value" id="inicio-k-pedidos">14</div>
-        <div class="kpi-card-footer">Órdenes procesadas hoy</div>
-      </div>
-      <div class="inicio-kpi-card">
-        <div class="kpi-card-header"><span>Piezas de Pan</span><span>🥖</span></div>
-        <div class="kpi-card-value" id="inicio-k-piezas">909</div>
-        <div class="kpi-card-footer">Variedades horneadas</div>
-      </div>
-      <div class="inicio-kpi-card">
-        <div class="kpi-card-header"><span>Caja del Día (Ventas)</span><span>💰</span></div>
-        <div class="kpi-card-value destacado" id="inicio-k-ventas">$5,795.00 MXN</div>
-        <div class="kpi-card-footer">Corte de turno en curso</div>
-      </div>
-    </div>
-
-    <div class="inicio-split-grid">
-      <div class="inicio-panel-box">
-        <div class="inicio-panel-head">
-          <h3>Últimos Pedidos del Turno</h3>
-          <span class="inicio-panel-link" onclick="alternarDashboard()">Ver todos los pedidos ➔</span>
-        </div>
-        <div style="overflow-x: auto;">
-          <table class="table-inicio">
-            <thead>
-              <tr>
-                <th>Folio</th>
-                <th>Cliente</th>
-                <th>Piezas</th>
-                <th>Monto</th>
-                <th>Estado</th>
-                <th>Hora</th>
-                <th>Acción</th>
-              </tr>
-            </thead>
-            <tbody id="inicio-recientes-tabla"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="inicio-panel-box">
-        <div class="inicio-panel-head"><h3>Control de Producción & Alertas</h3></div>
-        <div class="alerta-box">
-          <h4>⚠️ Alertas del Catálogo</h4>
-          <p>2 productos sin imagen asignada (Barquillo Chanty, Barquillo Crema).</p>
-          <a href="#" onclick="alternarDashboard()">Corregir URLs en Panel ➔</a>
-        </div>
-        <div class="ranking-lista">
-          <div class="ranking-item">
-            <div class="ranking-info"><span>1. Abanico (Feite)</span><span>420 pzas</span></div>
-            <div class="ranking-bar-bg"><div class="ranking-bar-fill" style="width: 85%;"></div></div>
-          </div>
-          <div class="ranking-item">
-            <div class="ranking-info"><span>2. Concha</span><span>210 pzas</span></div>
-            <div class="ranking-bar-bg"><div class="ranking-bar-fill" style="width: 50%;"></div></div>
-          </div>
-          <div class="ranking-item">
-            <div class="ranking-info"><span>3. Bisquet</span><span>150 pzas</span></div>
-            <div class="ranking-bar-bg"><div class="ranking-bar-fill" style="width: 35%;"></div></div>
+        <div class="campo" style="margin-bottom:12px;">
+          <label for="login-password">Contraseña</label>
+          <div style="position:relative; display:flex; align-items:center;">
+            <input type="password" id="login-password" required autocomplete="current-password" style="padding-right:38px;" />
+            <button type="button" aria-label="Mostrar u ocultar contraseña" onclick="alternarPassword()" style="position:absolute; right:8px; background:none; border:none; color:var(--muted); cursor:pointer; font-size:0.9rem;">👁</button>
           </div>
         </div>
-        <div class="acciones-rapidas-grid">
-          <button type="button" class="btn-tabla-accion" onclick="if(typeof exportarCSV==='function') exportarCSV()">Exportar CSV</button>
-          <button type="button" class="btn-tabla-accion" onclick="location.reload()">Sincronizar</button>
-          <button type="button" class="btn-tabla-accion" onclick="alternarDashboard()">Clientes (3)</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-    <section id="vista-pedido" class="oculto">
-      <div id="cola-pendiente-banner" class="card oculto" style="border-left:4px solid #d97706;">
-        <span id="cola-pendiente-texto"></span>
-        <button type="button" id="btn-reintentar-cola" class="btn btn-primario" onclick="procesarColaPendiente(false)">🔄 Reintentar envío ahora</button>
-      </div>
-      <div id="wa-fallback-bar" class="card oculto" style="border-left:4px solid var(--verde);">
-        <span id="wa-fallback-texto"></span>
-        <a id="wa-fallback-link" class="btn btn-verde" href="#" target="_blank" rel="noopener">💬 Abrir WhatsApp</a>
-        <button type="button" class="btn btn-secundario" onclick="cerrarBarraWhatsappFallback()">✕</button>
-      </div>
-      <div class="card">
-        <div class="card-titulo">1. Datos de Cliente</div>
-        <div class="grid-datos">
-          <div class="campo"><label for="select-cliente-pedido">Cliente</label><input type="text" id="dato-cliente" disabled /><select id="select-cliente-pedido" class="oculto" onchange="cambiarClientePedidoAdmin()"></select></div>
-          <div class="campo"><label for="fecha-entrega">Fecha de entrega</label><input type="date" id="fecha-entrega" disabled /></div>
-          <div class="campo"><label for="notas-pedido">Nota (<span id="nota-contador">0/200</span>)</label><input type="text" id="notas-pedido" maxlength="200" oninput="onNotaInput()" /></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-titulo">2. Selección de Productos</div>
-        <div class="filtros">
-          <input type="search" id="buscar-pan" placeholder="Buscar producto..." oninput="renderCatalogo()" />
-          <select id="filtrar-cat" onchange="renderCatalogo()"><option value="">Todas las categorías</option></select>
-          <select id="ordenar-catalogo" onchange="renderCatalogo()"><option value="codigo">Orden: Código</option><option value="nombre">Nombre</option><option value="precio-asc">Precio ↑</option><option value="precio-desc">Precio ↓</option></select>
-          <button type="button" id="btn-solo-cantidad" class="btn btn-secundario" onclick="alternarSoloConCantidad()">🛒 Con cantidad</button>
-        </div>
-        <div id="catalogo-grid" class="catalogo-grid"></div>
-      </div>
-    </section>
-
-    <section id="vista-mis-pedidos" class="oculto">
-      <div class="card">
-        <div class="card-titulo"><span id="titulo-mis-pedidos">Mis Pedidos</span><div style="display:flex; gap:8px;"><button type="button" class="btn btn-secundario" onclick="refrescarMisPedidos()">🔄 Actualizar</button><button type="button" class="btn btn-primario" onclick="mostrarVistaPedido()">🥖 Volver</button></div></div>
-        <div class="filtros">
-          <input type="search" id="cli-hist-buscar" placeholder="Buscar folio o nota..." oninput="renderMisPedidos()" />
-          <select id="cli-hist-estatus" onchange="renderMisPedidos()"><option value="">Todos</option><option value="Pendiente">Pendiente</option><option value="En preparación">En preparación</option><option value="Entregado">Entregado</option><option value="Cancelado">Cancelado</option></select>
-          <select id="cli-hist-rango" onchange="renderMisPedidos()"><option value="">Cualquier fecha</option><option value="hoy">Hoy</option><option value="7d">7 días</option><option value="mes">Este mes</option></select>
-          <input type="date" id="cli-hist-fecha" onchange="renderMisPedidos()" />
-          <button type="button" class="btn btn-secundario" onclick="limpiarFiltrosMisPedidos()">Limpiar</button>
-        </div>
-        <div class="tabla-wrap">
-          <table class="dash-tabla">
-            <thead><tr><th>Folio</th><th>Registro</th><th>Entrega</th><th class="num-der">Piezas</th><th class="num-der">Total</th><th>Estatus</th><th>PDF</th><th>Acciones</th></tr></thead>
-            <tbody id="cli-hist-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="vista-dashboard" class="oculto">
-      <div class="card">
-        <div class="card-titulo"><span>Panel de Administración</span><div style="display:flex; gap:8px;"><button type="button" id="btn-exportar-csv" class="btn btn-secundario" onclick="exportarPedidosCsvAdmin()">📥 Exportar CSV</button><button type="button" class="btn btn-secundario" onclick="refrescarDashboard()">🔄 Actualizar</button><button type="button" class="btn btn-primario" onclick="mostrarVistaPedido()">🥖 Ir a Pedidos</button></div></div>
-        <div style="display:flex; gap:8px; margin-bottom:12px;">
-          <button type="button" id="tab-admin-pedidos" class="btn btn-primario" onclick="cambiarTabAdmin('pedidos')">📦 Pedidos</button>
-          <button type="button" id="tab-admin-catalogo" class="btn btn-secundario" onclick="cambiarTabAdmin('catalogo')">🥖 Catálogo</button>
-          <button type="button" id="tab-admin-clientes" class="btn btn-secundario" onclick="cambiarTabAdmin('clientes')">👥 Clientes</button>
-        </div>
-        <div id="admin-panel-pedidos">
-          <div class="dash-kpis">
-            <div class="dash-kpi"><div>Pedidos</div><div class="dash-kpi-val" id="dash-k-pedidos">0</div></div>
-            <div class="dash-kpi"><div>Piezas</div><div class="dash-kpi-val" id="dash-k-piezas">0</div></div>
-            <div class="dash-kpi"><div>Ventas</div><div class="dash-kpi-val" id="dash-k-ventas">$0.00 MXN</div></div>
-            <div class="dash-kpi"><div>Ventas hoy</div><div class="dash-kpi-val" id="dash-k-hoy">$0.00 MXN</div></div>
-            <div class="dash-kpi"><div>Pendientes</div><div class="dash-kpi-val" id="dash-k-pendientes">0</div></div>
-            <div class="dash-kpi"><div>Clientes</div><div class="dash-kpi-val" id="dash-k-clientes">0</div></div>
-          </div>
-          <div class="filtros">
-            <input type="search" id="dash-buscar" placeholder="Buscar..." oninput="renderDashboard()" />
-            <select id="dash-filtro-cliente" onchange="renderDashboard()"><option value="">Todos los clientes</option></select>
-            <select id="dash-filtro-estatus" onchange="renderDashboard()"><option value="">Todos</option><option value="Pendiente">Pendiente</option><option value="En preparación">En preparación</option><option value="Entregado">Entregado</option><option value="Cancelado">Cancelado</option></select>
-            <select id="dash-filtro-rango" onchange="renderDashboard()"><option value="">Cualquier fecha</option><option value="hoy">Hoy</option><option value="7d">7 días</option><option value="mes">Este mes</option></select>
-            <input type="date" id="dash-filtro-fecha" onchange="renderDashboard()" />
-            <button type="button" class="btn btn-secundario" onclick="limpiarFiltrosDash()">Limpiar</button>
-          </div>
-          <div class="tabla-wrap">
-            <table class="dash-tabla">
-              <thead><tr><th>Folio</th><th>Registro</th><th>Entrega</th><th>Cliente</th><th class="num-der">Piezas</th><th class="num-der">Total</th><th>Estatus</th><th>PDF</th><th>Acciones</th></tr></thead>
-              <tbody id="dash-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-        <div id="admin-panel-catalogo" class="oculto">
-          <input type="search" id="admin-buscar-pan" placeholder="Buscar producto..." oninput="renderAdminCatalogo()" style="margin-bottom:10px; width:100%; padding:8px;" />
-          <select id="precio-cli-select" onchange="renderAdminCatalogo()" style="margin-bottom:10px;"></select>
-          <span id="badge-cliente-editando"></span>
-          <div class="tabla-wrap"><table class="dash-tabla"><thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th class="num-der">Base</th><th class="num-der" id="th-precio-cliente">Cliente</th><th>Guardar Cliente</th><th>Disponibilidad</th><th>Guardar Base</th></tr></thead><tbody id="admin-catalogo-tbody"></tbody></table></div>
-        </div>
-        <div id="admin-panel-clientes" class="oculto">
-          <div class="tabla-wrap"><table class="dash-tabla"><thead><tr><th>ID</th><th>Cliente</th><th>Usuario</th><th>Nueva Contraseña</th><th>Activo</th><th>Guardar</th><th class="num-der">Pedidos</th><th class="num-der">Piezas</th><th class="num-der">Total</th></tr></thead><tbody id="admin-clientes-tbody"></tbody></table></div>
-        </div>
+        <label style="display:flex; gap:8px; font-size:0.8rem; margin-bottom:14px; line-height:1.35;">
+          <input type="checkbox" id="check-acepto-legal" required />
+          <span>He leído y acepto los <a href="#" onclick="abrirModalLegal('terminos'); return false;" style="color:var(--dorado); font-weight:700;">Términos de Uso</a> y el <a href="#" onclick="abrirModalLegal('privacidad'); return false;" style="color:var(--dorado); font-weight:700;">Aviso de Privacidad</a>.</span>
+        </label>
+        <button type="submit" id="btn-login" class="btn btn-primario" style="width:100%;">Entrar</button>
+      </form>
+      <div style="margin-top:14px; font-size:0.78rem; color:var(--dorado);">
+        <a href="#" onclick="abrirModalLegal('privacidad'); return false;" style="color:var(--dorado); text-decoration:underline;">Aviso de Privacidad</a>
+        ·
+        <a href="#" onclick="abrirModalLegal('terminos'); return false;" style="color:var(--dorado); text-decoration:underline;">Términos de Uso</a>
       </div>
     </section>
   </main>
-<div id="modal-legal" class="modal-fondo" onclick="if(event.target.id==='modal-legal')cerrarModalLegal()">
-  <div class="modal-caja" style="max-width:640px; line-height:1.55;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 id="legal-titulo" style="font-size:1.1rem; font-weight:900;"></h2>
-      <button type="button" class="btn btn-secundario" onclick="cerrarModalLegal()">✕</button>
-    </div>
-    <div id="legal-contenido" style="font-size:0.88rem;"></div>
-    <button type="button" class="btn btn-primario" style="width:100%; margin-top:16px;" onclick="aceptarYCerrarLegal()">Aceptar y cerrar</button>
-  </div>
-</div>
-  <div id="modal-ticket" class="modal-fondo" onclick="if(event.target.id==='modal-ticket')cerrarModalTicketForzado()">
+
+  <div id="modal-legal" class="modal-fondo" onclick="if(event.target.id==='modal-legal')cerrarModalLegal()">
     <div class="modal-caja">
-      <div id="ticket-preview-contenido"></div>
-      <div style="display:flex; gap:8px; margin-top:14px;">
-        <button type="button" class="btn btn-verde" onclick="compartirTicketWhatsApp()">💬 WhatsApp</button>
-        <button type="button" class="btn btn-primario" onclick="window.print()">🖨 Imprimir</button>
-        <button type="button" class="btn btn-secundario" onclick="cerrarModalTicketForzado()">Cerrar</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 id="legal-titulo" style="font-size:1.1rem; font-weight:900;"></h2>
+        <button type="button" class="btn btn-secundario" onclick="cerrarModalLegal()">✕</button>
       </div>
+      <div id="legal-contenido" style="font-size:0.88rem;"></div>
+      <button type="button" class="btn btn-primario" style="width:100%; margin-top:16px;" onclick="aceptarYCerrarLegal()">Aceptar y cerrar</button>
     </div>
   </div>
-  <div id="ticket-simple"></div>
 
   <script>
     const CONFIG = {
       negocioNombre: "La Clave — Expendio de Pan",
-      negocioSubtitulo: "Pan con sabor y buen tumbao",
-      negocioEslogan: "Pan con sabor y buen tumbao",
-      negocioIcono: "🥖",
-      negocioLogo: "./logo-oscuro-1.jpg",
       negocioLogoOscuro: "./logo-oscuro-1.jpg",
       negocioLogoClaro: "./logo-claro-1.jpg",
-      appsScriptUrl: "https://script.google.com/macros/s/AKfycbyqipMaXrWCbqWyhKBm60cfSkly01L98oEqXBKyA6huAjbbL32jbCgoC5Rm1oy_bfkZ/exec",
-      whatsappTelefono: "5215577502721",
-      monedaCodigo: "MXN"
+      appsScriptUrl: "https://script.google.com/macros/s/AKfycbyqipMaXrWCbqWyhKBm60cfSkly01L98oEqXBKyA6huAjbbL32jbCgoC5Rm1oy_bfkZ/exec"
     };
+
     const CLAVE_SESION = "panaderia_sesion_activa";
-    let estado = { usuario: "", token: "", esAdmin: false, adminData: null, pedidosCliente: [], cliente: null, clientePedido: null, catalogoBase: [], catalogo: [], cantidades: {}, notas: "" };
-    let soloConCantidad = false, ultimosPedidosFiltradosDash = [], ultimoFolioTicket = "VISTA PREVIA", pedidoInspeccionado = null;
+    let estado = { usuario: "", token: "", esAdmin: false, adminData: null, pedidosCliente: [], cliente: null, catalogo: [] };
+    let eventoInstalacionPWA = null;
 
-    function escapeHtml(s) { const d = document.createElement("div"); d.textContent = String(s || ""); return d.innerHTML; }
-    function moneda(n) { return "$" + Number(n || 0).toFixed(2) + " " + CONFIG.monedaCodigo; }
-    function fechaHoyISO() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
-    function mostrarToast(msg, tipo) { const t = document.getElementById("toast-notificacion"); document.getElementById("toast-texto").textContent = msg; t.className = "alerta visible " + (tipo === "ok" ? "alerta-ok" : "alerta-err"); setTimeout(ocultarToast, 3500); }
-    function ocultarToast() { document.getElementById("toast-notificacion").classList.remove("visible"); }
-    function alternarTema() { const osc = document.body.classList.toggle("modo-oscuro"); document.getElementById("btn-tema").textContent = osc ? "☀️ Claro" : "🌙 Oscuro"; localStorage.setItem("panaderia_tema", osc ? "oscuro" : "claro"); pintarMarcaHeader(); }    function mostrarVistaInicio() { document.body.classList.add("sin-rail"); ["vista-pedido","vista-mis-pedidos","vista-dashboard"].forEach(id=>document.getElementById(id).classList.add("oculto")); document.getElementById("vista-inicio").classList.remove("oculto"); renderVistaInicio(); }
-    function mostrarVistaInicio() {
-  document.body.classList.add("sin-rail");
-  ["vista-inicio", "vista-pedido", "vista-mis-pedidos", "vista-dashboard"]
-    .forEach(id => document.getElementById(id)?.classList.add("oculto"));
-  document.getElementById("vista-inicio")?.classList.remove("oculto");
-  if (typeof renderVistaInicio === "function") renderVistaInicio();
-}
-function alternarRail() {
-  document.body.classList.toggle("sin-rail");
-}
-function mostrarVistaPedido() {
-  document.body.classList.remove("sin-rail");
-  ["vista-inicio", "vista-pedido", "vista-mis-pedidos", "vista-dashboard"]
-    .forEach(id => document.getElementById(id)?.classList.add("oculto"));
-  document.getElementById("vista-pedido")?.classList.remove("oculto");
-  if (typeof renderCatalogo === "function") renderCatalogo();
-  if (typeof actualizarTotales === "function") actualizarTotales();
-}
-
-function abrirMisPedidos() {
-  document.body.classList.add("sin-rail");
-  ["vista-inicio", "vista-pedido", "vista-mis-pedidos", "vista-dashboard"]
-    .forEach(id => document.getElementById(id)?.classList.add("oculto"));
-  document.getElementById("vista-mis-pedidos")?.classList.remove("oculto");
-  if (typeof renderMisPedidos === "function") renderMisPedidos();
-}
-
-function alternarDashboard() {
-  if (!estado.esAdmin) return;
-  document.body.classList.add("sin-rail");
-  ["vista-inicio", "vista-pedido", "vista-mis-pedidos", "vista-dashboard"]
-    .forEach(id => document.getElementById(id)?.classList.add("oculto"));
-  document.getElementById("vista-dashboard")?.classList.remove("oculto");
-  if (typeof renderDashboard === "function") renderDashboard();
-}
-    function cambiarTabAdmin(tab) { ["pedidos","catalogo","clientes"].forEach(t => { document.getElementById("admin-panel-"+t).classList.toggle("oculto", t!==tab); document.getElementById("tab-admin-"+t).className = "btn " + (t===tab?"btn-primario":"btn-secundario"); }); if (tab==="catalogo") renderAdminCatalogo(); if (tab==="clientes") renderAdminClientes(); }
-    function onNotaInput() { estado.notas = document.getElementById("notas-pedido").value || ""; document.getElementById("nota-contador").textContent = estado.notas.length + "/200"; guardarBorrador(); }
-    function guardarBorrador() { if (estado.cliente) localStorage.setItem(CLAVE_SESION, JSON.stringify(estado)); }
-    function cerrarSesion() { localStorage.removeItem(CLAVE_SESION); location.reload(); }
-    function alternarSoloConCantidad() { soloConCantidad = !soloConCantidad; renderCatalogo(); }
-    function setCantidad(cod, v) { const n = Math.max(0, parseInt(v,10)||0); if(!n) delete estado.cantidades[cod]; else estado.cantidades[cod]=n; guardarBorrador(); renderCatalogo(); actualizarTotales(); }
-    function sumarCantidad(cod, d) { setCantidad(cod, (estado.cantidades[cod]||0) + d); }
-    function vaciarCarritoConConfirmacion() { if (confirm("¿Limpiar resumen?")) { estado.cantidades = {}; guardarBorrador(); renderCatalogo(); actualizarTotales(); } }
-    function partidasActivas() { return estado.catalogo.filter(x => (estado.cantidades[x.codigo]||0) > 0).map(x => ({ codigo:x.codigo, nombre:x.nombre, precio:Number(x.precio), qty:estado.cantidades[x.codigo], subtotal:estado.cantidades[x.codigo]*Number(x.precio) })); }
-    function actualizarTotales() { const items = partidasActivas(); const pzs = items.reduce((a,b)=>a+b.qty,0); const mto = items.reduce((a,b)=>a+b.subtotal,0); document.getElementById("rail-subtotal").textContent = moneda(mto); document.getElementById("rail-piezas").textContent = pzs + " piezas"; document.getElementById("rail-lista").innerHTML = items.length ? items.map(i=>`<div class="amazon-rail-item"><div style="flex:1;"><strong>${escapeHtml(i.nombre)}</strong><div style="font-size:0.7rem;">× ${i.qty}</div></div><strong>${moneda(i.subtotal)}</strong></div>`).join("") : '<div style="text-align:center;color:var(--muted);padding:20px;">Vacío</div>'; }
-    function renderCatalogo() { const q=(document.getElementById("buscar-pan").value||"").toLowerCase(); const cat=document.getElementById("filtrar-cat").value; const list=estado.catalogo.filter(i=>(!cat||i.categoria===cat)&&(!soloConCantidad||(estado.cantidades[i.codigo]||0)>0)&&(!q||i.nombre.toLowerCase().includes(q)||i.codigo.toLowerCase().includes(q))); document.getElementById("catalogo-grid").innerHTML=list.map(i=>{const qty=estado.cantidades[i.codigo]||0;return `<article class="pan-card ${qty?'con-cantidad':''}"><div class="vitrina-media">${i.imagen?`<img class="pan-foto" src="${escapeHtml(i.imagen)}" alt="${escapeHtml(i.nombre)}">`:''}</div><div class="vitrina-cuerpo"><strong>${escapeHtml(i.nombre)}</strong><span style="font-size:0.72rem;color:var(--muted);">${escapeHtml(i.categoria)}</span><div style="display:flex;justify-content:space-between;"><span>$${Number(i.precio).toFixed(2)}</span><span>$${(qty*i.precio).toFixed(2)}</span></div></div><div class="controles-rapidos-wrap"><div class="qty-box"><button class="qty-btn" onclick="setCantidad('${escapeHtml(i.codigo)}',${qty-1})">−</button><input class="qty-input" type="number" value="${qty}" onchange="setCantidad('${escapeHtml(i.codigo)}',this.value)"><button class="qty-btn" onclick="setCantidad('${escapeHtml(i.codigo)}',${qty+1})">+</button></div><div class="qty-rapidos"><button class="qty-chip-btn" onclick="sumarCantidad('${escapeHtml(i.codigo)}',5)">+5</button><button class="qty-chip-btn" onclick="sumarCantidad('${escapeHtml(i.codigo)}',10)">+10</button><button class="qty-chip-btn" onclick="sumarCantidad('${escapeHtml(i.codigo)}',20)">+20</button></div></div></article>`;}).join(""); }
-function renderVistaInicio() {
-  const vistaInicio = document.getElementById("vista-inicio");
-  if (!vistaInicio) return;
-
-  const esAdmin = Boolean(estado.esAdmin);
-  const adminData = estado.adminData || {};
-  const pedidos = esAdmin ? (adminData.pedidos || []) : (estado.pedidosCliente || []);
-  const resumen = adminData.resumen || {};
-
-  const saludo = document.getElementById("inicio-pc-saludo");
-  if (saludo) {
-    saludo.textContent = esAdmin
-      ? "¡Hola, Administrador Principal!"
-      : "¡Hola, " + (estado.cliente?.nombre || estado.usuario || "Cliente") + "!";
-  }
-
-  const totalPedidos = esAdmin ? (resumen.pedidos ?? pedidos.length) : pedidos.length;
-  const totalPiezas = esAdmin
-    ? (resumen.piezas ?? pedidos.reduce((a, p) => a + Number(p.piezas || 0), 0))
-    : pedidos.reduce((a, p) => a + Number(p.piezas || 0), 0);
-  const totalVentas = esAdmin
-    ? (resumen.ventas ?? pedidos.reduce((a, p) => a + Number(p.total || 0), 0))
-    : pedidos.reduce((a, p) => a + Number(p.total || 0), 0);
-  const pendientes = pedidos.filter(p => String(p.estatus || "").toLowerCase().includes("pend")).length;
-
-  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-  setTxt("inicio-k-pedidos", String(totalPedidos));
-  setTxt("inicio-k-piezas", String(totalPiezas));
-  setTxt("inicio-k-ventas", "$" + Number(totalVentas).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " MXN");
-  setTxt("inicio-k-pendientes", String(pendientes));
-
-  const tabla = document.getElementById("inicio-recientes-tabla");
-  if (tabla) {
-    const top3 = pedidos.slice(0, 3);
-    if (top3.length === 0) {
-      tabla.innerHTML = `<tr><td colspan="7" style="text-align:center; color:rgba(255,255,255,0.4);">No hay pedidos registrados hoy.</td></tr>`;
-    } else {
-      tabla.innerHTML = top3.map(p => {
-        const hora = p.registro ? String(p.registro).split(" ")[1] || "16:08" : "16:08";
-        return `
-          <tr>
-            <td style="font-weight:600; color:#d99b43;">${p.folio || "PED-XXXX"}</td>
-            <td>${p.cliente || "Cliente"}</td>
-            <td>${p.piezas || 0} pzas</td>
-            <td style="font-weight:600;">$${Number(p.total || 0).toFixed(2)}</td>
-            <td>
-              <span class="badge badge-entregado" style="background:rgba(46,125,50,0.15); color:#81c784; padding:3px 8px; border-radius:4px; font-size:11px;">
-                ${p.estatus || "Entregado"}
-              </span>
-            </td>
-            <td style="color:rgba(255,255,255,0.5);">${hora}</td>
-            <td>
-              <button class="btn-tabla-accion" onclick="if(typeof abrirTicket==='function') abrirTicket('${p.folio}')">🎫 Ticket</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
+    function escapeHtml(s) {
+      const d = document.createElement("div");
+      d.textContent = String(s || "");
+      return d.innerHTML;
     }
-  }
-}
-   function renderMisPedidos() { const peds = estado.esAdmin ? (estado.adminData?.pedidos||[]) : (estado.pedidosCliente||[]); document.getElementById("cli-hist-tbody").innerHTML = peds.map(p=>`<tr><td><strong>${escapeHtml(p.folio)}</strong></td><td>${escapeHtml(p.fechaRegistro||"")}</td><td>${escapeHtml(p.fechaEntrega||"")}</td><td class="num-der">${p.piezas||0}</td><td class="num-der">${moneda(p.total)}</td><td>${escapeHtml(p.estatus||"Pendiente")}</td><td>${p.pdfUrl?`<a href="${escapeHtml(p.pdfUrl)}" target="_blank">PDF</a>`:"—"}</td><td><button class="btn btn-primario" onclick="repetir('${escapeHtml(p.folio)}')">Repetir</button></td></tr>`).join(""); }
-    function renderDashboard() { const k = estado.adminData?.kpis||{}; ["pedidos","piezas","pendientes","clientes"].forEach(x=>document.getElementById("dash-k-"+x).textContent=k[x==="pedidos"?"totalPedidos":x==="piezas"?"totalPiezas":x==="clientes"?"clientesActivos":"pendientes"]||0); document.getElementById("dash-k-ventas").textContent=moneda(k.totalVentas||0); document.getElementById("dash-k-hoy").textContent=moneda(k.ventasHoy||0); const peds = estado.adminData?.pedidos||[]; ultimosPedidosFiltradosDash = peds; document.getElementById("dash-tbody").innerHTML = peds.map(p=>`<tr><td><strong>${escapeHtml(p.folio)}</strong></td><td>${escapeHtml(p.fechaRegistro||"")}</td><td>${escapeHtml(p.fechaEntrega||"")}</td><td>${escapeHtml(p.cliente||"")}</td><td class="num-der">${p.piezas||0}</td><td class="num-der">${moneda(p.total)}</td><td>${escapeHtml(p.estatus||"")}</td><td>${p.pdfUrl?`<a href="${escapeHtml(p.pdfUrl)}" target="_blank">PDF</a>`:"—"}</td><td><button class="btn btn-primario" onclick="repetir('${escapeHtml(p.folio)}')">Repetir</button></td></tr>`).join(""); }
-    function renderAdminCatalogo() { document.getElementById("admin-catalogo-tbody").innerHTML = (estado.catalogoBase||[]).map(p=>`<tr><td>${escapeHtml(p.codigo)}</td><td>${escapeHtml(p.nombre)}</td><td>${escapeHtml(p.categoria)}</td><td class="num-der">${moneda(p.precio)}</td><td class="num-der">${moneda(p.precio)}</td><td>—</td><td>${escapeHtml(p.disponibilidad||"Disponible")}</td><td>—</td></tr>`).join(""); }
-    function renderAdminClientes() { const cls = estado.adminData?.todosClientes||estado.adminData?.clientesLista||[]; document.getElementById("admin-clientes-tbody").innerHTML = cls.map(c=>`<tr><td>${escapeHtml(c.id)}</td><td>${escapeHtml(c.nombre)}</td><td>${escapeHtml(c.usuario||"")}</td><td>—</td><td>${escapeHtml(c.activo||"Sí")}</td><td>—</td><td class="num-der">0</td><td class="num-der">0</td><td class="num-der">${moneda(0)}</td></tr>`).join(""); }
-    function repetir(folio) { const peds = estado.esAdmin ? (estado.adminData?.pedidos||[]) : (estado.pedidosCliente||[]); const p = peds.find(x=>x.folio===folio); if(!p||!Array.isArray(p.items))return; estado.cantidades={}; p.items.forEach(it=>{if(it.codigo)estado.cantidades[it.codigo]=Number(it.qty||it.cantidad||0);}); guardarBorrador(); mostrarVistaPedido(); }
-    function abrirTicketSimple() { const items=partidasActivas(); const html=`<h2>${escapeHtml(CONFIG.negocioNombre)}</h2><ul>${items.map(i=>`<li>${i.qty} x ${escapeHtml(i.nombre)} — ${moneda(i.subtotal)}</li>`).join("")}</ul>`; document.getElementById("ticket-preview-contenido").innerHTML=html; document.getElementById("ticket-simple").innerHTML=html; document.getElementById("modal-ticket").classList.add("abierto"); }
-    function cerrarModalTicketForzado() { document.getElementById("modal-ticket").classList.remove("abierto"); }
-    function compartirTicketWhatsApp() { const txt = partidasActivas().map(i=>`${i.qty}x ${i.nombre}`).join(", "); window.open(`https://wa.me/${CONFIG.whatsappTelefono}?text=${encodeURIComponent(txt)}`, "_blank", "noopener"); }
-    async function llamarBackend(payload) { const r = await fetch(CONFIG.appsScriptUrl, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) }); return r.json(); }
-    async function iniciarSesion(e) { e.preventDefault(); const res = await llamarBackend({ action:"login", usuario:document.getElementById("login-usuario").value.trim(), password:document.getElementById("login-password").value }); if(!res.ok) return mostrarToast(res.error||"Error","err"); estado={usuario:document.getElementById("login-usuario").value.trim(),token:res.token||"ok",esAdmin:Boolean(res.esAdmin),adminData:res.adminData||null,pedidosCliente:res.pedidosCliente||[],cliente:res.cliente,clientePedido:res.cliente,catalogoBase:res.catalogo||[],catalogo:res.catalogo||[],cantidades:{},notas:""}; guardarBorrador(); activarVistaPedido(); }
-    function activarVistaPedido() { document.body.classList.remove("sin-sesion"); document.getElementById("vista-login").classList.add("oculto"); document.getElementById("sesion-controles").classList.remove("oculto"); document.getElementById("amazon-rail").classList.remove("oculto"); document.getElementById("nombre-cliente-header").textContent=estado.cliente.nombre; document.getElementById("dato-cliente").value=estado.cliente.nombre; document.getElementById("fecha-entrega").value=fechaHoyISO(); document.getElementById("btn-dashboard").classList.toggle("oculto",!estado.esAdmin); document.getElementById("side-nav-panel").classList.toggle("oculto",!estado.esAdmin); const cats=Array.from(new Set(estado.catalogo.map(x=>x.categoria).filter(Boolean))); document.getElementById("filtrar-cat").innerHTML='<option value="">Todas las categorías</option>'+cats.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join(""); mostrarVistaInicio(); }
-    async function enviarPedidoWhatsApp() { const items=partidasActivas(); if(!items.length) return mostrarToast("Agrega piezas","err"); const res=await llamarBackend({ action:"submitOrder", usuario:estado.usuario, token:estado.token, fechaEntrega:fechaHoyISO(), notas:estado.notas, items:items.map(x=>({codigo:x.codigo,qty:x.qty})) }); if(!res.ok) return mostrarToast(res.error||"Error","err"); estado.cantidades={}; guardarBorrador(); renderCatalogo(); actualizarTotales(); mostrarToast("Pedido "+res.folio+" enviado","ok"); }
-    function exportarPedidosCsvAdmin() { const csv="\uFEFF"+["Folio,Cliente,Piezas,Total,Estatus"].concat(ultimosPedidosFiltradosDash.map(p=>`${p.folio},"${p.cliente}",${p.piezas||0},${p.total||0},${p.estatus||""}`)).join("\r\n"); const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"})); a.download="pedidos_pc.csv"; a.click(); }
-    function limpiarFiltrosMisPedidos(){["cli-hist-buscar","cli-hist-estatus","cli-hist-rango","cli-hist-fecha"].forEach(id=>document.getElementById(id).value="");renderMisPedidos();}
-    function limpiarFiltrosDash(){["dash-buscar","dash-filtro-cliente","dash-filtro-estatus","dash-filtro-rango","dash-filtro-fecha"].forEach(id=>document.getElementById(id).value="");renderDashboard();}
-    function cerrarBarraWhatsappFallback(){document.getElementById("wa-fallback-bar").classList.add("oculto");}
-    function procesarColaPendiente(){}
-    async function refrescarMisPedidos(){renderMisPedidos();}
-    async function refrescarDashboard(){renderDashboard();}
+
+    function mostrarToast(msg, tipo) {
+      const t = document.getElementById("toast-notificacion");
+      document.getElementById("toast-texto").textContent = msg;
+      t.className = "alerta visible " + (tipo === "ok" ? "alerta-ok" : "alerta-err");
+      setTimeout(ocultarToast, 3500);
+    }
+
+    function ocultarToast() {
+      document.getElementById("toast-notificacion").classList.remove("visible");
+    }
+
     function obtenerLogoTemaActual() {
-  const esOscuro = document.body.classList.contains("modo-oscuro");
-  return esOscuro
-    ? (CONFIG.negocioLogoOscuro || "./logo-oscuro-1.jpg")
-    : (CONFIG.negocioLogoClaro || "./logo-claro-1.jpg");
-}
+      const esOscuro = document.body.classList.contains("modo-oscuro");
+      return esOscuro ? CONFIG.negocioLogoOscuro : CONFIG.negocioLogoClaro;
+    }
 
-function pintarMarcaHeader() {
-  const logoUrl = obtenerLogoTemaActual();
-  const htmlImg = `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(CONFIG.negocioNombre)}" style="width:100%; height:100%; object-fit:cover; display:block;">`;
+    function pintarMarcaHeader() {
+      const logoUrl = obtenerLogoTemaActual();
+      const marca = document.getElementById("marca-icono");
+      const loginLogo = document.getElementById("login-logo-img");
+      if (marca) {
+        marca.innerHTML = `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(CONFIG.negocioNombre)}">`;
+      }
+      if (loginLogo) {
+        loginLogo.src = logoUrl;
+      }
+    }
 
-  const marca = document.getElementById("marca-icono");
-  const sideLogo = document.getElementById("sidebar-logo");
-  const loginLogo = document.getElementById("login-logo-img");
+    function alternarTema() {
+      const osc = document.body.classList.toggle("modo-oscuro");
+      document.getElementById("btn-tema").textContent = osc ? "☀️ Claro" : "🌙 Oscuro";
+      localStorage.setItem("panaderia_tema", osc ? "oscuro" : "claro");
+      pintarMarcaHeader();
+    }
 
-  if (marca) marca.innerHTML = htmlImg;
-  if (sideLogo) sideLogo.innerHTML = htmlImg;
-  if (loginLogo) {
-    loginLogo.src = logoUrl;
-    loginLogo.style.width = "100%";
-    loginLogo.style.height = "100%";
-    loginLogo.style.objectFit = "cover";loginLogo.style.transform = "scale(1.08)";
-  }
-}
-window.addEventListener("DOMContentLoaded", () => { pintarMarcaHeader(); if (localStorage.getItem("panaderia_tema")==="oscuro") alternarTema(); const s=localStorage.getItem(CLAVE_SESION); if(s){try{estado=JSON.parse(s);if(estado.cliente)activarVistaPedido();}catch(e){}} }); let eventoInstalacionPWA = null;
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  eventoInstalacionPWA = e;
-  document.getElementById("btn-instalar-app")?.classList.remove("oculto");
-});
-async function instalarApp() {
-  if (!eventoInstalacionPWA) return;
-  eventoInstalacionPWA.prompt();
-  await eventoInstalacionPWA.userChoice;
-  eventoInstalacionPWA = null;
-  document.getElementById("btn-instalar-app")?.classList.add("oculto");
-}
-function alternarPassword() {
-  const inp = document.getElementById("login-password");
-  if (inp) inp.type = inp.type === "password" ? "text" : "password";
-}
-function abrirModalLegal(tipo) {
-  const esPriv = tipo === "privacidad";
-  document.getElementById("legal-titulo").textContent = esPriv ? "Aviso de Privacidad Integral" : "Términos y Condiciones de Uso";
-  document.getElementById("legal-contenido").innerHTML = esPriv
-    ? `<p style="color:var(--muted); margin-bottom:12px;"><strong>Última actualización:</strong> Diciembre 2026</p>
-       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">1. Responsable de los datos</h3>
-       <p><strong>La Clave — Expendio de Pan</strong>, con soporte tecnológico de <strong>Soluciones Digitales Comerciales</strong>, es responsable del tratamiento legítimo de los datos personales recabados a través de esta plataforma, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).</p>
-       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">2. Datos personales que se recaban</h3>
-       <ul style="padding-left:18px; margin-bottom:8px;"><li>Identificador de cliente, nombre o razón social comercial y usuario de acceso.</li><li>Historial de pedidos, productos solicitados, fechas de entrega, importes y notas operativas.</li></ul>
-       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">3. Finalidades del tratamiento</h3>
-       <p>Los datos se utilizan únicamente para: (a) autenticar tu cuenta, (b) procesar y surtir tus pedidos, (c) emitir comprobantes/tickets y (d) mantener tu historial de compras.</p>
-       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">4. Almacenamiento local en tu navegador (localStorage)</h3>
-       <p>Para mejorar tu experiencia y permitir trabajo sin conexión, esta aplicación guarda localmente en tu dispositivo: un <strong>token temporal de sesión</strong> (nunca tu contraseña), tu preferencia de tema oscuro/claro, el borrador de tu carrito actual y una copia local de tu historial reciente. Puedes borrar estos datos en cualquier momento cerrando sesión o limpiando los datos del navegador.</p>
-       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">5. Derechos ARCO y contacto</h3>
-       <p>Para solicitar acceso, rectificación, cancelación u oposición respecto a tus datos personales, comunícate directamente con la administración de <strong>La Clave — Expendio de Pan</strong> o escribe a <strong>soporte@tudominio.com</strong>.</p>`
-    : `<p style="color:var(--muted); margin-bottom:12px;"><strong>Última actualización:</strong> Diciembre 2026</p>
-       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">1. Objeto del servicio</h3>
-       <p>Esta aplicación web es una herramienta comercial operada para <strong>La Clave — Expendio de Pan</strong> (tecnología provista por <strong>Soluciones Digitales Comerciales</strong>) destinada exclusivamente a la captura, consulta y administración de pedidos autorizados.</p>
-       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">2. Cuentas y acceso</h3>
-       <p>El acceso requiere credenciales asignadas por la administración. El usuario se compromete a resguardar su contraseña y a no compartir su sesión en dispositivos públicos sin cerrarla al finalizar.</p>
-       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">3. Precios y disponibilidad</h3>
-       <p>Los precios y existencias mostrados corresponden a la lista vigente asignada al cliente. La confirmación definitiva y el cálculo final de importes se validan en el servidor al registrar el pedido.</p>
-       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">4. Uso permitido</h3>
-       <p>Queda prohibido intentar alterar precios, realizar peticiones automatizadas abusivas o acceder a cuentas de terceros.</p>`;
-  document.getElementById("modal-legal").classList.add("abierto");
-}
-function cerrarModalLegal() {
-  document.getElementById("modal-legal").classList.remove("abierto");
-}
-function aceptarYCerrarLegal() {
-  const chk = document.getElementById("check-acepto-legal");
-  if (chk) chk.checked = true;
-  cerrarModalLegal();
-} 
+    function alternarPassword() {
+      const inp = document.getElementById("login-password");
+      if (inp) inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function abrirModalLegal(tipo) {
+      const esPriv = tipo === "privacidad";
+      document.getElementById("legal-titulo").textContent = esPriv
+        ? "Aviso de Privacidad Integral"
+        : "Términos y Condiciones de Uso";
+
+      document.getElementById("legal-contenido").innerHTML = esPriv
+        ? `<p style="color:var(--muted); margin-bottom:12px;"><strong>Última actualización:</strong> Diciembre 2026</p>
+           <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">1. Responsable de los datos</h3>
+           <p><strong>La Clave — Expendio de Pan</strong>, con soporte tecnológico de <strong>Soluciones Digitales Comerciales</strong>, es responsable del tratamiento legítimo de los datos personales recabados a través de esta plataforma, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).</p>
+           <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">2. Datos personales que se recaban</h3>
+           <ul style="padding-left:18px; margin-bottom:8px;"><li>Identificador de cliente, nombre o razón social comercial y usuario de acceso.</li><li>Historial de pedidos, productos solicitados, fechas de entrega, importes y notas operativas.</li></ul>
+           <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">3. Finalidades del tratamiento</h3>
+           <p>Los datos se utilizan únicamente para: (a) autenticar tu cuenta, (b) procesar y surtir tus pedidos, (c) emitir comprobantes/tickets y (d) mantener tu historial de compras.</p>
+           <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">4. Almacenamiento local en tu navegador (localStorage)</h3>
+           <p>Para mejorar tu experiencia y permitir trabajo sin conexión, esta aplicación guarda localmente en tu dispositivo: un <strong>token temporal de sesión</strong> (nunca tu contraseña), tu preferencia de tema oscuro/claro, el borrador de tu carrito actual y una copia local de tu historial reciente. Puedes borrar estos datos en cualquier momento cerrando sesión o limpiando los datos del navegador.</p>
+           <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">5. Derechos ARCO y contacto</h3>
+           <p>Para solicitar acceso, rectificación, cancelación u oposición respecto a tus datos personales, comunícate directamente con la administración de <strong>La Clave — Expendio de Pan</strong> o escribe a <strong>soporte@tudominio.com</strong>.</p>`
+        : `<p style="color:var(--muted); margin-bottom:12px;"><strong>Última actualización:</strong> Diciembre 2026</p>
+           <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">1. Objeto del servicio</h3>
+           <p>Esta aplicación web es una herramienta comercial operada para <strong>La Clave — Expendio de Pan</strong> (tecnología provista por <strong>Soluciones Digitales Comerciales</strong>) destinada exclusivamente a la captura, consulta y administración de pedidos autorizados.</p>
+           <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">2. Cuentas y acceso</h3>
+           <p>El acceso requiere credenciales asignadas por la administración. El usuario se compromete a resguardar su contraseña y a no compartir su sesión en dispositivos públicos sin cerrarla al finalizar.</p>
+           <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">3. Precios y disponibilidad</h3>
+           <p>Los precios y existencias mostrados corresponden a la lista vigente asignada al cliente. La confirmación definitiva y el cálculo final de importes se validan en el servidor al registrar el pedido.</p>
+           <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">4. Uso permitido</h3>
+           <p>Queda prohibido intentar alterar precios, realizar peticiones automatizadas abusivas o acceder a cuentas de terceros.</p>`;
+
+      document.getElementById("modal-legal").classList.add("abierto");
+    }
+
+    function cerrarModalLegal() {
+      document.getElementById("modal-legal").classList.remove("abierto");
+    }
+
+    function aceptarYCerrarLegal() {
+      const chk = document.getElementById("check-acepto-legal");
+      if (chk) chk.checked = true;
+      cerrarModalLegal();
+    }
+
+    async function llamarBackend(payload) {
+      const r = await fetch(CONFIG.appsScriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return r.json();
+    }
+
+    async function iniciarSesion(e) {
+      e.preventDefault();
+      const usuario = document.getElementById("login-usuario").value.trim();
+      const password = document.getElementById("login-password").value;
+      const errBox = document.getElementById("login-error");
+      errBox.classList.remove("visible");
+
+      try {
+        const res = await llamarBackend({ action: "login", usuario, password });
+        if (!res.ok) {
+          errBox.textContent = res.error || "Usuario o contraseña incorrectos.";
+          errBox.classList.add("visible");
+          return;
+        }
+        estado = {
+          usuario,
+          token: res.token || "ok",
+          esAdmin: Boolean(res.esAdmin),
+          adminData: res.adminData || null,
+          pedidosCliente: res.pedidosCliente || [],
+          cliente: res.cliente || null,
+          catalogo: res.catalogo || []
+        };
+        localStorage.setItem(CLAVE_SESION, JSON.stringify(estado));
+        mostrarToast("Sesión iniciada: " + (estado.cliente?.nombre || usuario), "ok");
+      } catch (err) {
+        mostrarToast("Error de conexión con el servidor.", "err");
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      eventoInstalacionPWA = e;
+    });
+
+    async function instalarApp() {
+      if (!eventoInstalacionPWA) {
+        mostrarToast("Para instalar la app, usa la opción del menú de tu navegador.", "err");
+        return;
+      }
+      eventoInstalacionPWA.prompt();
+      await eventoInstalacionPWA.userChoice;
+      eventoInstalacionPWA = null;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("panaderia_tema") === "oscuro") {
+        document.body.classList.add("modo-oscuro");
+        document.getElementById("btn-tema").textContent = "☀️ Claro";
+      }
+      pintarMarcaHeader();
+    });
   </script>
 </body>
 </html>
