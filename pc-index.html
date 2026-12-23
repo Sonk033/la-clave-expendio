@@ -381,7 +381,9 @@
   document.getElementById("vista-inicio")?.classList.remove("oculto");
   if (typeof renderVistaInicio === "function") renderVistaInicio();
 }
-
+function alternarRail() {
+  document.body.classList.toggle("sin-rail");
+}
 function mostrarVistaPedido() {
   document.body.classList.remove("sin-rail");
   ["vista-inicio", "vista-pedido", "vista-mis-pedidos", "vista-dashboard"]
