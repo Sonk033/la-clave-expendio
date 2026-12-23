@@ -171,7 +171,7 @@
         </div>
       </div>
       <div class="header-acciones">
-        <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
+        <button type="button" id="btn-instalar-app" class="btn btn-tema oculto" onclick="instalarApp()">📱 Instalar App</button>
         <div id="sesion-controles" class="oculto" style="display:flex; align-items:center; gap:6px;">
           <button type="button" id="btn-mis-pedidos" class="btn btn-tema" onclick="alternarMisPedidos()">📜 Mis Pedidos</button>
           <button type="button" id="btn-dashboard" class="btn btn-tema oculto" onclick="alternarDashboard()">📊 Dashboard</button>
@@ -204,41 +204,39 @@
   <div id="toast-notificacion" class="alerta" onclick="ocultarToast()"><span id="toast-texto"></span></div>
 
   <main class="container">
-    <section id="vista-login" class="card" style="max-width:440px; margin:44px auto;">
-      <div class="card-titulo">Acceso de Cliente (PC)</div>
-      <div id="login-error" class="alerta alerta-err" style="position:static; margin-bottom:12px;"></div>
-      <form onsubmit="iniciarSesion(event)">
-        <div class="campo" style="margin-bottom:12px;"><label for="login-usuario">Usuario</label><input type="text" id="login-usuario" required autocomplete="username" /></div>
-        <div class="campo" style="margin-bottom:12px;"><label for="login-password">Contraseña</label><input type="password" id="login-password" required autocomplete="current-password" /></div>
-        <label style="display:flex; gap:8px; font-size:0.8rem; margin-bottom:14px;"><input type="checkbox" id="check-acepto-legal" required /> Acepto Términos y Privacidad</label>
-        <button type="submit" id="btn-login" class="btn btn-primario" style="width:100%;">Entrar</button>
-      </form>
-    </section>
-
-    <section id="vista-inicio" class="oculto">
-      <div class="inicio-hero">
-        <div>
-          <div id="inicio-pc-saludo" style="font-size:1.35rem; font-weight:900;">¡Bienvenido de nuevo!</div>
-          <div style="font-size:0.85rem; color:var(--dorado); font-style:italic;">La Clave — Expendio de Pan · “Pan con sabor y buen tumbao”</div>
-          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-            <span id="inicio-pc-fecha-chip" class="btn btn-secundario">📅 —</span>
-            <span id="inicio-pc-sesion-chip" class="btn btn-secundario">👤 Sesión activa</span>
-            <span id="inicio-pc-borrador-chip" class="btn btn-secundario">🛒 Borrador: 0 pzs</span>
-          </div>
-        </div>
-        <button type="button" class="btn btn-primario" onclick="mostrarVistaPedido()">🥖 Levantar Pedido</button>
+    <section id="vista-login" class="card" style="max-width:440px; margin:44px auto; text-align:center;">
+  <div style="width:92px; height:92px; margin:0 auto 10px; border-radius:50%; background:#241914; border:2px solid var(--dorado); display:grid; place-items:center; overflow:hidden;">
+    <img src="./logo-la-clave.jpg.jpeg" alt="La Clave — Expendio de Pan" style="width:100%; height:100%; object-fit:contain; padding:4px;" />
+  </div>
+  <div style="font-size:1.15rem; font-weight:900;">La Clave — Expendio de Pan</div>
+  <div style="font-size:0.84rem; color:var(--dorado); font-style:italic; margin-bottom:14px;">“Pan con sabor y buen tumbao”</div>
+  <div class="card-titulo" style="justify-content:flex-start; margin-bottom:4px;">Acceso de Cliente</div>
+  <p style="font-size:0.82rem; color:var(--muted); text-align:left; margin-bottom:12px;">Ingresa tu usuario y contraseña</p>
+  <div id="login-error" class="alerta alerta-err" style="position:static; margin-bottom:12px;"></div>
+  <form onsubmit="iniciarSesion(event)" style="text-align:left;">
+    <div class="campo" style="margin-bottom:12px;">
+      <label for="login-usuario">Usuario</label>
+      <input type="text" id="login-usuario" required autocomplete="username" />
+    </div>
+    <div class="campo" style="margin-bottom:12px;">
+      <label for="login-password">Contraseña</label>
+      <div style="position:relative; display:flex; align-items:center;">
+        <input type="password" id="login-password" required autocomplete="current-password" style="padding-right:38px;" />
+        <button type="button" aria-label="Mostrar u ocultar contraseña" onclick="alternarPassword()" style="position:absolute; right:8px; background:none; border:none; color:var(--muted); cursor:pointer; font-size:0.9rem;">👁</button>
       </div>
-      <div class="inicio-grid-modulos">
-        <div class="inicio-modulo-card"><div><div style="font-size:1.5rem;">🥖</div><div style="font-weight:900;">Levantar Pedido</div></div><button type="button" class="btn btn-primario" onclick="mostrarVistaPedido()">Iniciar Solicitud →</button></div>
-        <div class="inicio-modulo-card"><div><div style="font-size:1.5rem;">🕒</div><div style="font-weight:900;">Historial de Pedidos</div><div id="inicio-pc-ultimo-folio" style="font-size:0.75rem; color:var(--dorado);"></div></div><button type="button" class="btn btn-secundario" onclick="abrirMisPedidos()">Ver Historial</button></div>
-        <div id="inicio-card-panel" class="inicio-modulo-card oculto"><div><div style="font-size:1.5rem;">📊</div><div style="font-weight:900;">Panel de Administración</div></div><button type="button" class="btn btn-secundario" onclick="alternarDashboard()">Ir al Panel</button></div>
-        <div class="inicio-modulo-card"><div><div style="font-size:1.5rem;">🧾</div><div style="font-weight:900;">Ticket Actual</div></div><button type="button" class="btn btn-secundario" onclick="abrirTicketSimple()">Ver Ticket Actual</button></div>
-      </div>
-      <div class="inicio-inferior-grid">
-        <div class="card" style="margin-bottom:0;"><div class="card-titulo"><span>Resumen Rápido</span></div><div id="inicio-pc-movimientos"></div></div>
-        <div class="card" style="margin-bottom:0;"><div class="card-titulo"><span>Atajos rápidos</span></div><button type="button" class="btn btn-secundario" style="width:100%;" onclick="mostrarVistaPedido()">🥖 Ir a Hacer Pedido</button></div>
-      </div>
-    </section>
+    </div>
+    <label style="display:flex; gap:8px; font-size:0.8rem; margin-bottom:14px; line-height:1.35;">
+      <input type="checkbox" id="check-acepto-legal" required />
+      <span>He leído y acepto los <a href="#" onclick="abrirModalLegal('terminos'); return false;" style="color:var(--dorado); font-weight:700;">Términos de Uso</a> y el <a href="#" onclick="abrirModalLegal('privacidad'); return false;" style="color:var(--dorado); font-weight:700;">Aviso de Privacidad</a>.</span>
+    </label>
+    <button type="submit" id="btn-login" class="btn btn-primario" style="width:100%;">Entrar</button>
+  </form>
+  <div style="margin-top:14px; font-size:0.78rem; color:var(--dorado);">
+    <a href="#" onclick="abrirModalLegal('privacidad'); return false;" style="color:var(--dorado); text-decoration:underline;">Aviso de Privacidad</a>
+    ·
+    <a href="#" onclick="abrirModalLegal('terminos'); return false;" style="color:var(--dorado); text-decoration:underline;">Términos de Uso</a>
+  </div>
+</section>
 
     <section id="vista-pedido" class="oculto">
       <div id="cola-pendiente-banner" class="card oculto" style="border-left:4px solid #d97706;">
@@ -333,7 +331,16 @@
       </div>
     </section>
   </main>
-
+<div id="modal-legal" class="modal-fondo" onclick="if(event.target.id==='modal-legal')cerrarModalLegal()">
+  <div class="modal-caja" style="max-width:640px; line-height:1.55;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 id="legal-titulo" style="font-size:1.1rem; font-weight:900;"></h2>
+      <button type="button" class="btn btn-secundario" onclick="cerrarModalLegal()">✕</button>
+    </div>
+    <div id="legal-contenido" style="font-size:0.88rem;"></div>
+    <button type="button" class="btn btn-primario" style="width:100%; margin-top:16px;" onclick="aceptarYCerrarLegal()">Aceptar y cerrar</button>
+  </div>
+</div>
   <div id="modal-ticket" class="modal-fondo" onclick="if(event.target.id==='modal-ticket')cerrarModalTicketForzado()">
     <div class="modal-caja">
       <div id="ticket-preview-contenido"></div>
@@ -406,5 +413,56 @@
     async function refrescarDashboard(){renderDashboard();}
     window.addEventListener("DOMContentLoaded", () => { if (localStorage.getItem("panaderia_tema")==="oscuro") alternarTema(); const s=localStorage.getItem(CLAVE_SESION); if(s){try{estado=JSON.parse(s);if(estado.cliente)activarVistaPedido();}catch(e){}} });
   </script>
+  let eventoInstalacionPWA = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  eventoInstalacionPWA = e;
+  document.getElementById("btn-instalar-app")?.classList.remove("oculto");
+});
+async function instalarApp() {
+  if (!eventoInstalacionPWA) return;
+  eventoInstalacionPWA.prompt();
+  await eventoInstalacionPWA.userChoice;
+  eventoInstalacionPWA = null;
+  document.getElementById("btn-instalar-app")?.classList.add("oculto");
+}
+function alternarPassword() {
+  const inp = document.getElementById("login-password");
+  if (inp) inp.type = inp.type === "password" ? "text" : "password";
+}
+function abrirModalLegal(tipo) {
+  const esPriv = tipo === "privacidad";
+  document.getElementById("legal-titulo").textContent = esPriv ? "Aviso de Privacidad Integral" : "Términos y Condiciones de Uso";
+  document.getElementById("legal-contenido").innerHTML = esPriv
+    ? `<p style="color:var(--muted); margin-bottom:12px;"><strong>Última actualización:</strong> Diciembre 2026</p>
+       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">1. Responsable de los datos</h3>
+       <p><strong>La Clave — Expendio de Pan</strong>, con soporte tecnológico de <strong>Soluciones Digitales Comerciales</strong>, es responsable del tratamiento legítimo de los datos personales recabados a través de esta plataforma, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).</p>
+       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">2. Datos personales que se recaban</h3>
+       <ul style="padding-left:18px; margin-bottom:8px;"><li>Identificador de cliente, nombre o razón social comercial y usuario de acceso.</li><li>Historial de pedidos, productos solicitados, fechas de entrega, importes y notas operativas.</li></ul>
+       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">3. Finalidades del tratamiento</h3>
+       <p>Los datos se utilizan únicamente para: (a) autenticar tu cuenta, (b) procesar y surtir tus pedidos, (c) emitir comprobantes/tickets y (d) mantener tu historial de compras.</p>
+       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">4. Almacenamiento local en tu navegador (localStorage)</h3>
+       <p>Para mejorar tu experiencia y permitir trabajo sin conexión, esta aplicación guarda localmente en tu dispositivo: un <strong>token temporal de sesión</strong> (nunca tu contraseña), tu preferencia de tema oscuro/claro, el borrador de tu carrito actual y una copia local de tu historial reciente. Puedes borrar estos datos en cualquier momento cerrando sesión o limpiando los datos del navegador.</p>
+       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">5. Derechos ARCO y contacto</h3>
+       <p>Para solicitar acceso, rectificación, cancelación u oposición respecto a tus datos personales, comunícate directamente con la administración de <strong>La Clave — Expendio de Pan</strong> o escribe a <strong>soporte@tudominio.com</strong>.</p>`
+    : `<p style="color:var(--muted); margin-bottom:12px;"><strong>Última actualización:</strong> Diciembre 2026</p>
+       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">1. Objeto del servicio</h3>
+       <p>Esta aplicación web es una herramienta comercial operada para <strong>La Clave — Expendio de Pan</strong> (tecnología provista por <strong>Soluciones Digitales Comerciales</strong>) destinada exclusivamente a la captura, consulta y administración de pedidos autorizados.</p>
+       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">2. Cuentas y acceso</h3>
+       <p>El acceso requiere credenciales asignadas por la administración. El usuario se compromete a resguardar su contraseña y a no compartir su sesión en dispositivos públicos sin cerrarla al finalizar.</p>
+       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">3. Precios y disponibilidad</h3>
+       <p>Los precios y existencias mostrados corresponden a la lista vigente asignada al cliente. La confirmación definitiva y el cálculo final de importes se validan en el servidor al registrar el pedido.</p>
+       <h3 style="color:var(--dorado); font-size:0.95rem; margin:10px 0 4px;">4. Uso permitido</h3>
+       <p>Queda prohibido intentar alterar precios, realizar peticiones automatizadas abusivas o acceder a cuentas de terceros.</p>`;
+  document.getElementById("modal-legal").classList.add("abierto");
+}
+function cerrarModalLegal() {
+  document.getElementById("modal-legal").classList.remove("abierto");
+}
+function aceptarYCerrarLegal() {
+  const chk = document.getElementById("check-acepto-legal");
+  if (chk) chk.checked = true;
+  cerrarModalLegal();
+}
 </body>
 </html>
