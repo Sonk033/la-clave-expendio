@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Clave — Expendio de Pan</title>
+  <script>
+    (function () {
+      const esMovil = window.matchMedia("(max-width: 768px)").matches ||
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      const destino = esMovil ? "./movil/index.html" : "./pc/index.html";
+      if (!location.pathname.endsWith("/pc/index.html") && !location.pathname.endsWith("/movil/index.html")) {
+        location.replace(destino);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <noscript>
+    <a href="./pc/index.html">Versión PC</a> · <a href="./movil/index.html">Versión celular</a>
+  </noscript>
+</body>
+</html>
