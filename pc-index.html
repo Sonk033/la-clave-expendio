@@ -143,6 +143,52 @@
       header, .sidebar-pc, .amazon-rail, .container, .modal-fondo, .alerta { display: none !important; }
       #ticket-simple { display: block !important; color: #000 !important; }
     }
+    /* DISEÑO INICIO - CENTRO DE OPERACIONES COMPLETO */
+.inicio-contenedor { max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; font-family: inherit; color: #fff; }
+.inicio-hero { background: linear-gradient(135deg, rgba(38,26,18,0.95), rgba(20,15,11,0.98)), radial-gradient(circle at 80% 20%, rgba(217,155,67,0.12), transparent); border: 1px solid rgba(217,155,67,0.15); border-radius: 16px; padding: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; position: relative; overflow: hidden; }
+.inicio-hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(217,155,67,0.02) 1px, transparent 1px); background-size: 16px 16px; pointer-events: none; }
+.inicio-hero-text h1 { font-size: 28px; font-weight: 700; margin: 0 0 6px; color: #ffffff; }
+.inicio-hero-text p { font-size: 14px; opacity: 0.75; margin: 0 0 16px; }
+.inicio-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.inicio-pill { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 30px; font-size: 12px; color: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 6px; }
+.inicio-pill.success { background: rgba(46,125,50,0.12); border-color: rgba(76,175,80,0.3); color: #81c784; }
+.inicio-hero-actions { display: flex; gap: 12px; align-items: center; z-index: 1; }
+.btn-hero-primary { background: #c8643c; color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s ease; }
+.btn-hero-primary:hover { background: #d9531e; transform: translateY(-1px); }
+.btn-hero-sec { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 12px 20px; border-radius: 10px; font-weight: 500; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s ease; }
+.btn-hero-sec:hover { background: rgba(255,255,255,0.1); }
+.inicio-kpis-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.inicio-kpi-card { background: rgba(26,23,21,0.6); border: 1px solid rgba(217,155,67,0.12); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; }
+.kpi-card-header { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.6); display: flex; justify-content: space-between; align-items: center; }
+.kpi-card-value { font-size: 26px; font-weight: 700; color: #fff; margin: 10px 0 4px; }
+.kpi-card-value.destacado { color: #d99b43; }
+.kpi-card-footer { font-size: 12px; color: rgba(255,255,255,0.45); }
+.inicio-split-grid { display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 20px; }
+.inicio-panel-box { background: rgba(26,23,21,0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.inicio-panel-head { display: flex; justify-content: space-between; align-items: center; }
+.inicio-panel-head h3 { font-size: 16px; font-weight: 600; margin: 0; color: #f5f5f5; }
+.inicio-panel-link { font-size: 12px; color: #d99b43; cursor: pointer; }
+.inicio-panel-link:hover { text-decoration: underline; }
+.table-inicio { width: 100%; border-collapse: collapse; }
+.table-inicio th { text-align: left; padding: 10px 12px; font-size: 11px; text-transform: uppercase; color: rgba(255,255,255,0.4); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.table-inicio td { padding: 12px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.table-inicio tr:hover td { background: rgba(255,255,255,0.02); }
+.btn-tabla-accion { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.15s; }
+.btn-tabla-accion:hover { background: rgba(217,155,67,0.15); border-color: #d99b43; }
+.alerta-box { background: rgba(217,155,67,0.06); border: 1px solid rgba(217,155,67,0.2); border-radius: 10px; padding: 14px; }
+.alerta-box h4 { margin: 0 0 6px; font-size: 13px; color: #d99b43; display: flex; align-items: center; gap: 6px; }
+.alerta-box p { margin: 0 0 8px; font-size: 12px; opacity: 0.8; }
+.alerta-box a { font-size: 11px; color: #d99b43; text-decoration: underline; cursor: pointer; }
+.ranking-lista { display: flex; flex-direction: column; gap: 12px; }
+.ranking-item { display: flex; flex-direction: column; gap: 4px; }
+.ranking-info { display: flex; justify-content: space-between; font-size: 12px; }
+.ranking-bar-bg { height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+.ranking-bar-fill { height: 100%; background: #d99b43; border-radius: 3px; }
+.acciones-rapidas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 1024px) {
+  .inicio-kpis-grid { grid-template-columns: repeat(2, 1fr); }
+  .inicio-split-grid { grid-template-columns: 1fr; }
+}
   </style>
 </head>
 <body class="sin-sesion">
@@ -235,7 +281,101 @@
     <a href="#" onclick="abrirModalLegal('terminos'); return false;" style="color:var(--dorado); text-decoration:underline;">Términos de Uso</a>
   </div>
 </section>
+<section id="vista-inicio" class="vista-seccion oculto">
+  <div class="inicio-contenedor">
+    <div class="inicio-hero">
+      <div class="inicio-hero-text">
+        <h1 id="inicio-pc-saludo">¡Hola, Administrador Principal!</h1>
+        <p>Centro de Operación de Panadería · Horno encendido y turno activo.</p>
+        <div class="inicio-pills">
+          <span class="inicio-pill">🔥 Horno: Activo</span>
+          <span class="inicio-pill success">✓ Sincronizado con Google Sheets</span>
+          <span class="inicio-pill">📅 Miércoles, 23 de Diciembre de 2026</span>
+        </div>
+      </div>
+      <div class="inicio-hero-actions">
+        <button type="button" class="btn-hero-primary" onclick="mostrarVistaPedido()">🥖 NUEVO PEDIDO (+)</button>
+        <button type="button" class="btn-hero-sec" onclick="alternarDashboard()">📊 Panel de Control</button>
+      </div>
+    </div>
 
+    <div class="inicio-kpis-grid">
+      <div class="inicio-kpi-card">
+        <div class="kpi-card-header"><span>Pendientes de Entrega</span><span style="color:#81c784">●</span></div>
+        <div class="kpi-card-value" id="inicio-k-pendientes">0</div>
+        <div class="kpi-card-footer">✓ Todo entregado al corriente</div>
+      </div>
+      <div class="inicio-kpi-card">
+        <div class="kpi-card-header"><span>Pedidos del Día</span><span>📋</span></div>
+        <div class="kpi-card-value" id="inicio-k-pedidos">14</div>
+        <div class="kpi-card-footer">Órdenes procesadas hoy</div>
+      </div>
+      <div class="inicio-kpi-card">
+        <div class="kpi-card-header"><span>Piezas de Pan</span><span>🥖</span></div>
+        <div class="kpi-card-value" id="inicio-k-piezas">909</div>
+        <div class="kpi-card-footer">Variedades horneadas</div>
+      </div>
+      <div class="inicio-kpi-card">
+        <div class="kpi-card-header"><span>Caja del Día (Ventas)</span><span>💰</span></div>
+        <div class="kpi-card-value destacado" id="inicio-k-ventas">$5,795.00 MXN</div>
+        <div class="kpi-card-footer">Corte de turno en curso</div>
+      </div>
+    </div>
+
+    <div class="inicio-split-grid">
+      <div class="inicio-panel-box">
+        <div class="inicio-panel-head">
+          <h3>Últimos Pedidos del Turno</h3>
+          <span class="inicio-panel-link" onclick="alternarDashboard()">Ver todos los pedidos ➔</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="table-inicio">
+            <thead>
+              <tr>
+                <th>Folio</th>
+                <th>Cliente</th>
+                <th>Piezas</th>
+                <th>Monto</th>
+                <th>Estado</th>
+                <th>Hora</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="inicio-recientes-tabla"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="inicio-panel-box">
+        <div class="inicio-panel-head"><h3>Control de Producción & Alertas</h3></div>
+        <div class="alerta-box">
+          <h4>⚠️ Alertas del Catálogo</h4>
+          <p>2 productos sin imagen asignada (Barquillo Chanty, Barquillo Crema).</p>
+          <a href="#" onclick="alternarDashboard()">Corregir URLs en Panel ➔</a>
+        </div>
+        <div class="ranking-lista">
+          <div class="ranking-item">
+            <div class="ranking-info"><span>1. Abanico (Feite)</span><span>420 pzas</span></div>
+            <div class="ranking-bar-bg"><div class="ranking-bar-fill" style="width: 85%;"></div></div>
+          </div>
+          <div class="ranking-item">
+            <div class="ranking-info"><span>2. Concha</span><span>210 pzas</span></div>
+            <div class="ranking-bar-bg"><div class="ranking-bar-fill" style="width: 50%;"></div></div>
+          </div>
+          <div class="ranking-item">
+            <div class="ranking-info"><span>3. Bisquet</span><span>150 pzas</span></div>
+            <div class="ranking-bar-bg"><div class="ranking-bar-fill" style="width: 35%;"></div></div>
+          </div>
+        </div>
+        <div class="acciones-rapidas-grid">
+          <button type="button" class="btn-tabla-accion" onclick="if(typeof exportarCSV==='function') exportarCSV()">Exportar CSV</button>
+          <button type="button" class="btn-tabla-accion" onclick="location.reload()">Sincronizar</button>
+          <button type="button" class="btn-tabla-accion" onclick="alternarDashboard()">Clientes (3)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
     <section id="vista-pedido" class="oculto">
       <div id="cola-pendiente-banner" class="card oculto" style="border-left:4px solid #d97706;">
         <span id="cola-pendiente-texto"></span>
@@ -422,29 +562,64 @@ function alternarDashboard() {
     function renderCatalogo() { const q=(document.getElementById("buscar-pan").value||"").toLowerCase(); const cat=document.getElementById("filtrar-cat").value; const list=estado.catalogo.filter(i=>(!cat||i.categoria===cat)&&(!soloConCantidad||(estado.cantidades[i.codigo]||0)>0)&&(!q||i.nombre.toLowerCase().includes(q)||i.codigo.toLowerCase().includes(q))); document.getElementById("catalogo-grid").innerHTML=list.map(i=>{const qty=estado.cantidades[i.codigo]||0;return `<article class="pan-card ${qty?'con-cantidad':''}"><div class="vitrina-media">${i.imagen?`<img class="pan-foto" src="${escapeHtml(i.imagen)}" alt="${escapeHtml(i.nombre)}">`:''}</div><div class="vitrina-cuerpo"><strong>${escapeHtml(i.nombre)}</strong><span style="font-size:0.72rem;color:var(--muted);">${escapeHtml(i.categoria)}</span><div style="display:flex;justify-content:space-between;"><span>$${Number(i.precio).toFixed(2)}</span><span>$${(qty*i.precio).toFixed(2)}</span></div></div><div class="controles-rapidos-wrap"><div class="qty-box"><button class="qty-btn" onclick="setCantidad('${escapeHtml(i.codigo)}',${qty-1})">−</button><input class="qty-input" type="number" value="${qty}" onchange="setCantidad('${escapeHtml(i.codigo)}',this.value)"><button class="qty-btn" onclick="setCantidad('${escapeHtml(i.codigo)}',${qty+1})">+</button></div><div class="qty-rapidos"><button class="qty-chip-btn" onclick="sumarCantidad('${escapeHtml(i.codigo)}',5)">+5</button><button class="qty-chip-btn" onclick="sumarCantidad('${escapeHtml(i.codigo)}',10)">+10</button><button class="qty-chip-btn" onclick="sumarCantidad('${escapeHtml(i.codigo)}',20)">+20</button></div></div></article>`;}).join(""); }
 function renderVistaInicio() {
   const vistaInicio = document.getElementById("vista-inicio");
-  if (!vistaInicio) {
-    if (typeof mostrarVistaPedido === "function") mostrarVistaPedido();
-    return;
-  }
+  if (!vistaInicio) return;
+
+  const esAdmin = Boolean(estado.esAdmin);
+  const adminData = estado.adminData || {};
+  const pedidos = esAdmin ? (adminData.pedidos || []) : (estado.pedidosCliente || []);
+  const resumen = adminData.resumen || {};
 
   const saludo = document.getElementById("inicio-pc-saludo");
-  const panel = document.getElementById("inicio-pc-panel");
-  const peds = estado.esAdmin ? (estado.adminData?.pedidos || []) : (estado.pedidosCliente || []);
-
   if (saludo) {
-    saludo.textContent = "Bienvenido, " + (estado.cliente?.nombre || estado.usuario || "Cliente");
-  }
-  if (panel) {
-    panel.classList.toggle("oculto", !estado.esAdmin);
+    saludo.textContent = esAdmin
+      ? "¡Hola, Administrador Principal!"
+      : "¡Hola, " + (estado.cliente?.nombre || estado.usuario || "Cliente") + "!";
   }
 
-  const kPedidos = document.getElementById("inicio-k-pedidos");
-  const kPiezas = document.getElementById("inicio-k-piezas");
-  if (kPedidos) kPedidos.textContent = String(peds.length);
-  if (kPiezas) {
-    const totalPzas = peds.reduce((acc, p) => acc + Number(p.piezas || p.totalPiezas || 0), 0);
-    kPiezas.textContent = String(totalPzas);
+  const totalPedidos = esAdmin ? (resumen.pedidos ?? pedidos.length) : pedidos.length;
+  const totalPiezas = esAdmin
+    ? (resumen.piezas ?? pedidos.reduce((a, p) => a + Number(p.piezas || 0), 0))
+    : pedidos.reduce((a, p) => a + Number(p.piezas || 0), 0);
+  const totalVentas = esAdmin
+    ? (resumen.ventas ?? pedidos.reduce((a, p) => a + Number(p.total || 0), 0))
+    : pedidos.reduce((a, p) => a + Number(p.total || 0), 0);
+  const pendientes = pedidos.filter(p => String(p.estatus || "").toLowerCase().includes("pend")).length;
+
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt("inicio-k-pedidos", String(totalPedidos));
+  setTxt("inicio-k-piezas", String(totalPiezas));
+  setTxt("inicio-k-ventas", "$" + Number(totalVentas).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " MXN");
+  setTxt("inicio-k-pendientes", String(pendientes));
+
+  const tabla = document.getElementById("inicio-recientes-tabla");
+  if (tabla) {
+    const top3 = pedidos.slice(0, 3);
+    if (top3.length === 0) {
+      tabla.innerHTML = `<tr><td colspan="7" style="text-align:center; color:rgba(255,255,255,0.4);">No hay pedidos registrados hoy.</td></tr>`;
+    } else {
+      tabla.innerHTML = top3.map(p => {
+        const hora = p.registro ? String(p.registro).split(" ")[1] || "16:08" : "16:08";
+        return `
+          <tr>
+            <td style="font-weight:600; color:#d99b43;">${p.folio || "PED-XXXX"}</td>
+            <td>${p.cliente || "Cliente"}</td>
+            <td>${p.piezas || 0} pzas</td>
+            <td style="font-weight:600;">$${Number(p.total || 0).toFixed(2)}</td>
+            <td>
+              <span class="badge badge-entregado" style="background:rgba(46,125,50,0.15); color:#81c784; padding:3px 8px; border-radius:4px; font-size:11px;">
+                ${p.estatus || "Entregado"}
+              </span>
+            </td>
+            <td style="color:rgba(255,255,255,0.5);">${hora}</td>
+            <td>
+              <button class="btn-tabla-accion" onclick="if(typeof abrirTicket==='function') abrirTicket('${p.folio}')">🎫 Ticket</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
   }
+}
 }    function renderMisPedidos() { const peds = estado.esAdmin ? (estado.adminData?.pedidos||[]) : (estado.pedidosCliente||[]); document.getElementById("cli-hist-tbody").innerHTML = peds.map(p=>`<tr><td><strong>${escapeHtml(p.folio)}</strong></td><td>${escapeHtml(p.fechaRegistro||"")}</td><td>${escapeHtml(p.fechaEntrega||"")}</td><td class="num-der">${p.piezas||0}</td><td class="num-der">${moneda(p.total)}</td><td>${escapeHtml(p.estatus||"Pendiente")}</td><td>${p.pdfUrl?`<a href="${escapeHtml(p.pdfUrl)}" target="_blank">PDF</a>`:"—"}</td><td><button class="btn btn-primario" onclick="repetir('${escapeHtml(p.folio)}')">Repetir</button></td></tr>`).join(""); }
     function renderDashboard() { const k = estado.adminData?.kpis||{}; ["pedidos","piezas","pendientes","clientes"].forEach(x=>document.getElementById("dash-k-"+x).textContent=k[x==="pedidos"?"totalPedidos":x==="piezas"?"totalPiezas":x==="clientes"?"clientesActivos":"pendientes"]||0); document.getElementById("dash-k-ventas").textContent=moneda(k.totalVentas||0); document.getElementById("dash-k-hoy").textContent=moneda(k.ventasHoy||0); const peds = estado.adminData?.pedidos||[]; ultimosPedidosFiltradosDash = peds; document.getElementById("dash-tbody").innerHTML = peds.map(p=>`<tr><td><strong>${escapeHtml(p.folio)}</strong></td><td>${escapeHtml(p.fechaRegistro||"")}</td><td>${escapeHtml(p.fechaEntrega||"")}</td><td>${escapeHtml(p.cliente||"")}</td><td class="num-der">${p.piezas||0}</td><td class="num-der">${moneda(p.total)}</td><td>${escapeHtml(p.estatus||"")}</td><td>${p.pdfUrl?`<a href="${escapeHtml(p.pdfUrl)}" target="_blank">PDF</a>`:"—"}</td><td><button class="btn btn-primario" onclick="repetir('${escapeHtml(p.folio)}')">Repetir</button></td></tr>`).join(""); }
     function renderAdminCatalogo() { document.getElementById("admin-catalogo-tbody").innerHTML = (estado.catalogoBase||[]).map(p=>`<tr><td>${escapeHtml(p.codigo)}</td><td>${escapeHtml(p.nombre)}</td><td>${escapeHtml(p.categoria)}</td><td class="num-der">${moneda(p.precio)}</td><td class="num-der">${moneda(p.precio)}</td><td>—</td><td>${escapeHtml(p.disponibilidad||"Disponible")}</td><td>—</td></tr>`).join(""); }
