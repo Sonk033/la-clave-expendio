@@ -557,12 +557,19 @@
     }
 
     function activarVistaInicio() {
-   document.getElementById("vista-login").classList.add("oculto");
-   document.getElementById("vista-inicio").classList.remove("oculto");
-   document.getElementById("sesion-controles").classList.remove("oculto");
-   document.getElementById("nombre-cliente-header").textContent = estado.cliente?.nombre || estado.usuario;
-   renderVistaInicio();
- }
+      document.getElementById("vista-login").classList.add("oculto");
+      document.getElementById("sesion-controles").classList.remove("oculto");
+      document.getElementById("nombre-cliente-header").textContent = estado.cliente?.nombre || estado.usuario;
+
+      const vistaInicio = document.getElementById("vista-inicio");
+      if (estado.esAdmin) {
+        vistaInicio.classList.remove("oculto");
+        renderVistaInicio();
+      } else {
+        vistaInicio.classList.add("oculto");
+        mostrarToast("Acceso de cliente iniciado (vista en construcción)", "ok");
+      }
+    }
 
  function cerrarSesion() {
    localStorage.removeItem(CLAVE_SESION);
