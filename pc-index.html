@@ -678,9 +678,9 @@
         localStorage.setItem(CLAVE_SESION, JSON.stringify(estado));
         mostrarToast("Sesión iniciada: " + (estado.cliente?.nombre || usuario), "ok");
         activarVistaInicio();
-      } catch (err) {
-        mostrarToast("Error de conexión con el servidor.", "err");
-      }
+     } catch (err) {
+      console.error("Error exacto:", err);
+      mostrarToast("Error: " + err.message, "err");
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -728,20 +728,11 @@ function cerrarSesion() {
    const esAdmin = Boolean(estado.esAdmin);
    const adminData = estado.adminData || {};
    const pedidos = esAdmin ? (adminData.pedidos || []) : (estado.pedidosCliente || []);
-   const resumen = adminData.resumen || {};
-
-   document.getElementById("inicio-saludo").textContent = esAdmin
-     ? "¡Hola, Administrador Principal!"
-     : "¡Hola, " + (estado.cliente?.nombre || estado.usuario || "Cliente") + "!";
-
-   const fechaEl = document.getElementById("inicio-fecha-hoy");
-   if (fechaEl) {
-     fechaEl.textContent = "📅 " + new Date().toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-   }
-   const totalPedidos = esAdmin ? (resumen.pedidos ?? pedidos.length) : pedidos.length;
-   const totalPiezas = esAdmin
-     ? (resumen.piezas ?? pedidos.reduce((a, p) => a + Number(p.piezas || 0), 0))
-     : pedidos.reduce((a, p) => a + Number(p.piezas || 0), 0);
+  const resumen = adminData.resumen || adminData.kpis || {};
+ const totalPedidos = esAdmin ? (resumen.pedidos ?? resumen.totalPedidos ?? pedidos.length) : pedidos.length;
+ const totalPiezas = esAdmin
+   ? (resumen.piezas ?? resumen.totalPiezas ?? pedidos.reduce((a, p) => a + Number(p.piezas || 0), 0))
+   : pedidos.reduce((a, p) => a + Number(p.piezas || 0), 0);
    const pendientes = pedidos.filter(p => String(p.estatus || "").toLowerCase().includes("pend")).length;
 
    const hoy = new Date();
@@ -760,8 +751,8 @@ function cerrarSesion() {
    const pedidosHoy = pedidos.filter(p => esMismoDia(p.fecha || p.createdAt || p.fechaEntrega));
    const ventasHoy = pedidosHoy.reduce((a, p) => a + Number(p.total || 0), 0);
    const ventasTotal = esAdmin
-     ? (resumen.ventas ?? pedidos.reduce((a, p) => a + Number(p.total || 0), 0))
-     : pedidos.reduce((a, p) => a + Number(p.total || 0), 0);
+   ? (resumen.ventas ?? resumen.totalVentas ?? pedidos.reduce((a, p) => a + Number(p.total || 0), 0))
+   : pedidos.reduce((a, p) => a + Number(p.total || 0), 0);
 
    document.getElementById("inicio-k-pendientes").textContent = pendientes;
    document.getElementById("inicio-k-pedidos").textContent = totalPedidos;
