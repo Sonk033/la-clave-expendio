@@ -106,6 +106,26 @@
     .table-inicio { width: 100%; border-collapse: collapse; font-size: 0.82rem; color: #F5EFE6; }
     .table-inicio th, .table-inicio td { padding: 10px; border-bottom: 1px solid rgba(229, 169, 76, 0.14); text-align: left; white-space: nowrap; }
     .table-inicio th { font-size: 0.71rem; text-transform: uppercase; color: #C9BCAE; }
+    body:not(.modo-oscuro) .inicio-hero { color: var(--texto); }
+  body:not(.modo-oscuro) .inicio-hero h1 { text-shadow: none; }
+  body:not(.modo-oscuro) .inicio-pill {
+    background: rgba(255, 253, 249, 0.86);
+    color: var(--texto);
+    border-color: var(--borde);
+  }
+  body:not(.modo-oscuro) .inicio-ventas-card,
+  body:not(.modo-oscuro) .inicio-kpi-card,
+  body:not(.modo-oscuro) .inicio-box {
+    background: rgba(255, 253, 249, 0.86);
+    border-color: var(--borde);
+    box-shadow: 0 8px 24px rgba(26, 23, 21, 0.12);
+  }
+  body:not(.modo-oscuro) .inicio-box-head h3,
+  body:not(.modo-oscuro) .kpi-val,
+  body:not(.modo-oscuro) .table-inicio { color: var(--texto); }
+  body:not(.modo-oscuro) .kpi-label,
+  body:not(.modo-oscuro) .kpi-sub,
+  body:not(.modo-oscuro) .table-inicio th { color: var(--muted); }
     .badge-estado { background: rgba(30, 166, 83, 0.2); color: #86efac; border: 1px solid rgba(30, 166, 83, 0.35); padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
 
     @media (max-width: 1024px) {
@@ -126,6 +146,8 @@
       --header-bg: #1A1715;
       --header-bg-alt: #241914;
       --header-texto: #F5EFE6;
+      --fondo-imagen: url("./fondo-panaderia-claro.jpeg");
+      --fondo-velo: linear-gradient(180deg, rgba(245, 239, 230, 0.78) 0%, rgba(235, 226, 213, 0.90) 100%);
     }
 
     body.modo-oscuro {
@@ -138,6 +160,8 @@
       --sombra-card: rgba(0, 0, 0, 0.45);
       --header-bg: #14110F;
       --header-bg-alt: #1A1715;
+      --fondo-imagen: url("./fondo-panaderia-oscuro.jpeg");
+      --fondo-velo: linear-gradient(180deg, rgba(16, 12, 9, 0.72) 0%, rgba(12, 9, 7, 0.86) 100%);
     }
 
     *, *::before, *::after {
@@ -148,9 +172,7 @@
     }
 
     body {
-    background:
-      linear-gradient(180deg, rgba(16, 12, 9, 0.72) 0%, rgba(12, 9, 7, 0.86) 100%),
-      url("./fondo-panaderia-oscuro.jpeg") center / cover fixed no-repeat;
+    background: var(--fondo-velo), var(--fondo-imagen) center / cover fixed no-repeat;
     color: var(--texto);
     min-height: 100vh;
     padding-bottom: 28px;
