@@ -16,33 +16,98 @@
     #nombre-cliente-header { color: #F5EFE6; font-weight: 700; font-size: 0.78rem; max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .btn-salir { background: rgba(245, 239, 230, 0.1); color: #F5EFE6; border: 1px solid rgba(229, 169, 76, 0.38); }
 
-    /* Vista Inicio (Centro de Operación) */
-    .inicio-contenedor { max-width: 1320px; margin: 12px auto 0; display: flex; flex-direction: column; gap: 18px; }
-    .inicio-hero { background: linear-gradient(135deg, #261A12 0%, #140F0B 100%); border: 1px solid rgba(229, 169, 76, 0.25); border-radius: 16px; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; color: #F5EFE6; }
-    .inicio-hero h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
-    .inicio-hero p { font-size: 0.85rem; opacity: 0.78; margin-bottom: 12px; }
+/* Vista Inicio (Centro de Operación - Estilo Cristal Bento) */
+    .inicio-contenedor { max-width: 1320px; margin: 16px auto 0; display: flex; flex-direction: column; gap: 16px; }
+    .inicio-hero {
+      background: transparent;
+      border: none;
+      padding: 8px 4px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: #F5EFE6;
+    }
+    .inicio-hero-izq { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .inicio-hero h1 { font-size: 1.55rem; font-weight: 800; margin: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
     .inicio-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .inicio-pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; }
-    .inicio-pill.ok { background: rgba(30, 166, 83, 0.15); border-color: rgba(30, 166, 83, 0.38); color: #86efac; }
+    .inicio-pill {
+      background: rgba(20, 15, 11, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(229, 169, 76, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: #F5EFE6;
+    }
     .inicio-hero-actions { display: flex; gap: 10px; }
-    .inicio-kpis-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .inicio-kpi-card { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
-    .kpi-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
-    .kpi-val { font-size: 1.5rem; font-weight: 900; color: var(--texto); }
+
+    /* Bento Grid principal: izquierda (ventas + 3 KPIs + tabla) | derecha (alertas) */
+    .inicio-bento {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .inicio-col-izq { display: flex; flex-direction: column; gap: 16px; }
+
+    .inicio-ventas-card {
+      background: rgba(22, 16, 12, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 169, 76, 0.28);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+    }
+    .kpi-val-grande { font-size: 2.1rem; font-weight: 900; color: var(--dorado); line-height: 1.1; margin: 4px 0; }
+    .kpi-spark { width: 130px; height: 48px; flex-shrink: 0; }
+
+    .inicio-kpis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .inicio-kpi-card {
+      background: rgba(22, 16, 12, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 169, 76, 0.22);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .kpi-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: #C9BCAE; }
+    .kpi-val { font-size: 1.45rem; font-weight: 900; color: #F5EFE6; }
     .kpi-val.dorado { color: var(--dorado); }
-    .kpi-sub { font-size: 0.74rem; color: var(--muted); }
-    .inicio-split-grid { display: grid; grid-template-columns: 1.7fr 1.1fr; gap: 16px; }
-    .inicio-box { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .kpi-sub { font-size: 0.73rem; color: #B8AA9C; }
+
+    .inicio-box {
+      background: rgba(22, 16, 12, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 169, 76, 0.22);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+    }
     .inicio-box-head { display: flex; justify-content: space-between; align-items: center; }
-    .inicio-box-head h3 { font-size: 0.95rem; font-weight: 800; }
-    .table-inicio { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    .table-inicio th, .table-inicio td { padding: 10px; border-bottom: 1px solid var(--borde); text-align: left; white-space: nowrap; }
-    .table-inicio th { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
-    .badge-estado { background: rgba(30, 166, 83, 0.16); color: #157a3c; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
-    body.modo-oscuro .badge-estado { color: #86efac; }
+    .inicio-box-head h3 { font-size: 0.96rem; font-weight: 800; color: #F5EFE6; }
+    .table-inicio { width: 100%; border-collapse: collapse; font-size: 0.82rem; color: #F5EFE6; }
+    .table-inicio th, .table-inicio td { padding: 10px; border-bottom: 1px solid rgba(229, 169, 76, 0.14); text-align: left; white-space: nowrap; }
+    .table-inicio th { font-size: 0.71rem; text-transform: uppercase; color: #C9BCAE; }
+    .badge-estado { background: rgba(30, 166, 83, 0.2); color: #86efac; border: 1px solid rgba(30, 166, 83, 0.35); padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+
     @media (max-width: 1024px) {
+      .inicio-bento { grid-template-columns: 1fr; }
       .inicio-kpis-grid { grid-template-columns: repeat(2, 1fr); }
-      .inicio-split-grid { grid-template-columns: 1fr; }
     }
     :root {
       --cafe: #C85A32;
@@ -80,10 +145,12 @@
     }
 
     body {
-      background: var(--crema);
+      background:
+        linear-gradient(180deg, rgba(16, 12, 9, 0.72) 0%, rgba(12, 9, 7, 0.86) 100%),
+        url("./fondo-panaderia.jpg") center / cover fixed no-repeat;
       color: var(--texto);
       min-height: 100vh;
-      padding-bottom: 24px;
+      padding-bottom: 28px;
     }
 
     .oculto { display: none !important; }
@@ -272,13 +339,22 @@
           <p id="subtitulo-header">Pan con sabor y buen tumbao</p>
         </div>
       </div>
+
+      <nav class="top-nav">
+        <button type="button" class="nav-btn activo" onclick="activarVistaInicio()">🏠 Inicio</button>
+        <button type="button" class="nav-btn" onclick="mostrarToast('Próximo módulo: Hacer Pedido', 'ok')">🥖 Hacer Pedido</button>
+        <button type="button" class="nav-btn" onclick="mostrarToast('Próximo módulo: Historial', 'ok')">📜 Historial</button>
+        <button type="button" class="nav-btn" onclick="mostrarToast('Próximo módulo: Panel', 'ok')">📊 Panel</button>
+        <button type="button" class="nav-btn" onclick="mostrarToast('Próximo módulo: Ticket', 'ok')">🧾 Ticket</button>
+      </nav>
+
       <div class="header-acciones">
         <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
         <button type="button" id="btn-instalar-app" class="btn btn-tema" onclick="instalarApp()">📲 Instalar App</button>
         <div id="sesion-controles" class="oculto" style="display:flex; align-items:center; gap:8px;">
-       <span id="nombre-cliente-header"></span>
-       <button type="button" class="btn btn-salir" onclick="cerrarSesion()">Salir</button>
-     </div>
+          <span id="nombre-cliente-header"></span>
+          <button type="button" class="btn btn-salir" onclick="cerrarSesion()">Salir</button>
+        </div>
       </div>
     </div>
   </header>
@@ -320,75 +396,85 @@
       </div>
     </section>
     <section id="vista-inicio" class="oculto">
-   <div class="inicio-contenedor">
-     <div class="inicio-hero">
-       <div>
-         <h1 id="inicio-saludo">¡Hola, Administrador Principal!</h1>
-         <div class="inicio-pills">
-           <span class="inicio-pill" id="inicio-fecha-hoy"></span>
-         </div>
-       </div>
-       <div class="inicio-hero-actions">
-         <button type="button" class="btn btn-primario" onclick="mostrarToast('Próximo módulo: Hacer Pedido', 'ok')">🥖 NUEVO PEDIDO (+)</button>
-         <button type="button" class="btn btn-secundario" onclick="mostrarToast('Próximo módulo: Panel de Control', 'ok')">📊 Panel de Control</button>
-       </div>
-     </div>
+      <div class="inicio-contenedor">
+        <div class="inicio-hero">
+          <div class="inicio-hero-izq">
+            <h1 id="inicio-saludo">¡Hola, Administrador Principal!</h1>
+            <div class="inicio-pills">
+              <span class="inicio-pill" id="inicio-fecha-hoy"></span>
+            </div>
+          </div>
+          <div class="inicio-hero-actions">
+            <button type="button" class="btn btn-primario" onclick="mostrarToast('Próximo módulo: Hacer Pedido', 'ok')">🥖 NUEVO PEDIDO (+)</button>
+            <button type="button" class="btn btn-secundario" onclick="mostrarToast('Próximo módulo: Panel de Control', 'ok')">📊 Panel de Control</button>
+          </div>
+        </div>
 
-     <div class="inicio-kpis-grid">
-       <div class="inicio-kpi-card">
-         <span class="kpi-label">Pendientes de Entrega</span>
-         <span class="kpi-val" id="inicio-k-pendientes">0</span>
-         <span class="kpi-sub">Órdenes por surtir</span>
-       </div>
-       <div class="inicio-kpi-card">
-         <span class="kpi-label">Pedidos del Día</span>
-         <span class="kpi-val" id="inicio-k-pedidos">0</span>
-         <span class="kpi-sub">Registrados</span>
-       </div>
-       <div class="inicio-kpi-card">
-         <span class="kpi-label">Piezas de Pan</span>
-         <span class="kpi-val" id="inicio-k-piezas">0</span>
-         <span class="kpi-sub">Total de piezas</span>
-       </div>
-       <div class="inicio-kpi-card">
-         <span class="kpi-label">Caja del Día (Ventas)</span>
-         <span class="kpi-val dorado" id="inicio-k-ventas">$0.00 MXN</span>
-         <span class="kpi-sub">Corte en curso</span>
-       </div>
-     </div>
+        <div class="inicio-bento">
+          <!-- Columna Izquierda -->
+          <div class="inicio-col-izq">
+            <div class="inicio-ventas-card">
+              <div>
+                <span class="kpi-label">Caja del Día (Ventas)</span>
+                <div class="kpi-val-grande" id="inicio-k-ventas">$0.00 MXN</div>
+                <span class="kpi-sub">Corte de turno en curso</span>
+              </div>
+              <svg class="kpi-spark" viewBox="0 0 130 48" fill="none">
+                <path d="M4 38 C 25 36, 35 20, 52 24 C 70 28, 82 14, 100 18 C 112 20, 118 10, 126 6" stroke="#E5A94C" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
 
-     <div class="inicio-split-grid">
-       <div class="inicio-box">
-         <div class="inicio-box-head">
-           <h3>Últimos Pedidos del Turno</h3>
-         </div>
-         <div style="overflow-x:auto;">
-           <table class="table-inicio">
-             <thead>
-               <tr>
-                 <th>Folio</th>
-                 <th>Cliente</th>
-                 <th>Piezas</th>
-                 <th>Monto</th>
-                 <th>Estado</th>
-               </tr>
-             </thead>
-             <tbody id="inicio-recientes-tabla"></tbody>
-           </table>
-         </div>
-       </div>
+            <div class="inicio-kpis-grid">
+              <div class="inicio-kpi-card">
+                <span class="kpi-label">Pendientes</span>
+                <span class="kpi-val" id="inicio-k-pendientes">0</span>
+                <span class="kpi-sub">Órdenes por surtir</span>
+              </div>
+              <div class="inicio-kpi-card">
+                <span class="kpi-label">Pedidos del Día</span>
+                <span class="kpi-val" id="inicio-k-pedidos">0</span>
+                <span class="kpi-sub">Registrados</span>
+              </div>
+              <div class="inicio-kpi-card">
+                <span class="kpi-label">Piezas de Pan</span>
+                <span class="kpi-val" id="inicio-k-piezas">0</span>
+                <span class="kpi-sub">Total de piezas</span>
+              </div>
+            </div>
 
-       <div class="inicio-box">
-         <div class="inicio-box-head">
-           <h3>Control de Producción & Alertas</h3>
-         </div>
-         <div style="font-size:0.84rem; color:var(--muted);">
-           Aquí conectaremos el ranking real de variedades y alertas del catálogo en el siguiente paso.
-         </div>
-       </div>
-     </div>
-   </div>
- </section>
+            <div class="inicio-box">
+              <div class="inicio-box-head">
+                <h3>Últimos Pedidos del Turno</h3>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="table-inicio">
+                  <thead>
+                    <tr>
+                      <th>Folio</th>
+                      <th>Cliente</th>
+                      <th>Piezas</th>
+                      <th>Monto</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inicio-recientes-tabla"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha -->
+          <div class="inicio-box">
+            <div class="inicio-box-head">
+              <h3>Control de Producción & Alertas</h3>
+            </div>
+            <div style="font-size:0.84rem; color:#C9BCAE;">
+              Aquí conectaremos el ranking real de variedades y alertas del catálogo en el siguiente paso.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="modal-legal" class="modal-fondo" onclick="if(event.target.id==='modal-legal')cerrarModalLegal()">
