@@ -852,7 +852,7 @@ function cerrarSesion() {
        rankingEl.innerHTML = `<div style="font-size:0.8rem; opacity:0.75;">Sin ranking de variedades en este corte.</div>`;
      }
    }
-
+}
   
     function exportarPedidosCsvInicio() {
    const pedidos = estado.esAdmin ? (estado.adminData?.pedidos || []) : (estado.pedidosCliente || []);
