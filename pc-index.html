@@ -396,7 +396,7 @@
       <div class="header-acciones">
         <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
         <button type="button" id="btn-instalar-app" class="btn btn-tema" onclick="instalarApp()">📲 Instalar App</button>
-        <div id="sesion-controles" class="oculto"
+        <div id="sesion-controles" class="oculto">
           <span id="nombre-cliente-header"></span>
           <button type="button" class="btn btn-salir" onclick="cerrarSesion()">Salir</button>
         </div>
@@ -682,7 +682,8 @@
       console.error("Error exacto:", err);
       mostrarToast("Error: " + err.message, "err");
     }
-
+    }
+      
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       eventoInstalacionPWA = e;
