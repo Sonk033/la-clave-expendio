@@ -17,7 +17,14 @@
     .btn-salir { background: rgba(245, 239, 230, 0.1); color: #F5EFE6; border: 1px solid rgba(229, 169, 76, 0.38); }
 
 /* Vista Inicio (Centro de Operación - Estilo Cristal Bento) */
-    .inicio-contenedor { max-width: 1320px; margin: 16px auto 0; display: flex; flex-direction: column; gap: 16px; }
+  .inicio-contenedor {
+    width: 100%;
+    max-width: 1200px;
+    margin: 24px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
     .inicio-hero {
       background: transparent;
       border: none;
@@ -126,6 +133,19 @@
   body:not(.modo-oscuro) .kpi-label,
   body:not(.modo-oscuro) .kpi-sub,
   body:not(.modo-oscuro) .table-inicio th { color: var(--muted); }
+    body:not(.modo-oscuro) #inicio-k-ventas-total { color: var(--texto) !important; }
+  .alerta-catalogo-box {
+    background: rgba(229, 169, 76, 0.12);
+    border: 1px solid rgba(229, 169, 76, 0.35);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+  .ranking-item { display: flex; flex-direction: column; gap: 5px; }
+  .ranking-meta { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; }
+  .ranking-barra { height: 7px; border-radius: 999px; background: rgba(229, 169, 76, 0.16); overflow: hidden; }
+  .ranking-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cafe) 0%, var(--dorado) 100%); }
     .badge-estado { background: rgba(30, 166, 83, 0.2); color: #86efac; border: 1px solid rgba(30, 166, 83, 0.35); padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
 
     @media (max-width: 1024px) {
@@ -376,7 +396,7 @@
       <div class="header-acciones">
         <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
         <button type="button" id="btn-instalar-app" class="btn btn-tema" onclick="instalarApp()">📲 Instalar App</button>
-        <div id="sesion-controles" class="oculto" style="display:flex; align-items:center; gap:8px;">
+        <div id="sesion-controles" class="oculto"
           <span id="nombre-cliente-header"></span>
           <button type="button" class="btn btn-salir" onclick="cerrarSesion()">Salir</button>
         </div>
@@ -439,15 +459,21 @@
           <!-- Columna Izquierda -->
           <div class="inicio-col-izq">
             <div class="inicio-ventas-card">
+            <div style="display:flex; flex-direction:column; gap:10px; flex:1;">
               <div>
-                <span class="kpi-label">Caja del Día (Ventas)</span>
-                <div class="kpi-val-grande" id="inicio-k-ventas">$0.00 MXN</div>
-                <span class="kpi-sub">Corte de turno en curso</span>
+                <span class="kpi-label">Caja del Día (Ventas de Hoy)</span>
+                <div class="kpi-val-grande" id="inicio-k-ventas-hoy">$0.00 MXN</div>
+                <span class="kpi-sub">Corte de turno en curso · <strong id="inicio-k-pedidos-hoy" style="color:var(--dorado);">0</strong> pedidos hoy</span>
               </div>
-              <svg class="kpi-spark" viewBox="0 0 130 48" fill="none">
-                <path d="M4 38 C 25 36, 35 20, 52 24 C 70 28, 82 14, 100 18 C 112 20, 118 10, 126 6" stroke="#E5A94C" stroke-width="3" stroke-linecap="round"/>
-              </svg>
+              <div style="padding-top:8px; border-top:1px solid rgba(229, 169, 76, 0.22); display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
+                <span class="kpi-label" style="margin:0;">Total acumulado (todos los días):</span>
+                <span id="inicio-k-ventas-total" style="font-size:1.05rem; font-weight:800; color:#F5EFE6;">$0.00 MXN</span>
+              </div>
             </div>
+            <svg class="kpi-spark" viewBox="0 0 130 48" fill="none">
+              <path d="M4 38 C 25 36, 35 20, 52 24 C 70 28, 82 14, 100 18 C 112 20, 118 10, 126 6" stroke="#E5A94C" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
 
             <div class="inicio-kpis-grid">
               <div class="inicio-kpi-card">
@@ -473,15 +499,17 @@
               </div>
               <div style="overflow-x:auto;">
                 <table class="table-inicio">
-                  <thead>
-                    <tr>
-                      <th>Folio</th>
-                      <th>Cliente</th>
-                      <th>Piezas</th>
-                      <th>Monto</th>
-                      <th>Estado</th>
-                    </tr>
-                  </thead>
+                 <thead>
+                  <tr>
+                    <th>Folio</th>
+                    <th>Cliente</th>
+                    <th>Piezas</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                    <th>Hora</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
                   <tbody id="inicio-recientes-tabla"></tbody>
                 </table>
               </div>
@@ -489,14 +517,17 @@
           </div>
 
           <!-- Columna Derecha -->
-          <div class="inicio-box">
-            <div class="inicio-box-head">
-              <h3>Control de Producción & Alertas</h3>
-            </div>
-            <div style="font-size:0.84rem; color:#C9BCAE;">
-              Aquí conectaremos el ranking real de variedades y alertas del catálogo en el siguiente paso.
-            </div>
+        <div class="inicio-box">
+          <div class="inicio-box-head">
+            <h3>Control de Producción & Alertas</h3>
           </div>
+          <div id="inicio-alertas-catalogo" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div id="inicio-ranking-variedades" style="display:flex; flex-direction:column; gap:10px; margin-top:4px;"></div>
+          <div style="display:flex; gap:8px; margin-top:auto; padding-top:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secundario" style="flex:1;" onclick="exportarPedidosCsvInicio()">⬇ Exportar CSV</button>
+            <button type="button" class="btn btn-secundario" style="flex:1;" onclick="mostrarToast('Sincronización pendiente de conectar', 'ok')">↻ Sincronizar</button>
+          </div>
+        </div>
         </div>
       </div>
     </section>
@@ -707,33 +738,115 @@ function cerrarSesion() {
    if (fechaEl) {
      fechaEl.textContent = "📅 " + new Date().toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
    }
-
    const totalPedidos = esAdmin ? (resumen.pedidos ?? pedidos.length) : pedidos.length;
    const totalPiezas = esAdmin
      ? (resumen.piezas ?? pedidos.reduce((a, p) => a + Number(p.piezas || 0), 0))
      : pedidos.reduce((a, p) => a + Number(p.piezas || 0), 0);
-   const totalVentas = esAdmin
+   const pendientes = pedidos.filter(p => String(p.estatus || "").toLowerCase().includes("pend")).length;
+
+   const hoy = new Date();
+   const esMismoDia = (fechaStr) => {
+     if (!fechaStr) return false;
+     const d = new Date(fechaStr);
+     if (!isNaN(d.getTime())) {
+       return d.getFullYear() === hoy.getFullYear() &&
+              d.getMonth() === hoy.getMonth() &&
+              d.getDate() === hoy.getDate();
+     }
+     const hoyMx = hoy.toLocaleDateString("es-MX");
+     return String(fechaStr).includes(hoyMx);
+   };
+
+   const pedidosHoy = pedidos.filter(p => esMismoDia(p.fecha || p.createdAt || p.fechaEntrega));
+   const ventasHoy = pedidosHoy.reduce((a, p) => a + Number(p.total || 0), 0);
+   const ventasTotal = esAdmin
      ? (resumen.ventas ?? pedidos.reduce((a, p) => a + Number(p.total || 0), 0))
      : pedidos.reduce((a, p) => a + Number(p.total || 0), 0);
-   const pendientes = pedidos.filter(p => String(p.estatus || "").toLowerCase().includes("pend")).length;
 
    document.getElementById("inicio-k-pendientes").textContent = pendientes;
    document.getElementById("inicio-k-pedidos").textContent = totalPedidos;
    document.getElementById("inicio-k-piezas").textContent = totalPiezas;
-   document.getElementById("inicio-k-ventas").textContent = "$" + Number(totalVentas).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " MXN";
+
+   const pedidosHoyEl = document.getElementById("inicio-k-pedidos-hoy");
+   if (pedidosHoyEl) pedidosHoyEl.textContent = pedidosHoy.length;
+
+   const fmtMxn = (n) => "$" + Number(n).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " MXN";
+   document.getElementById("inicio-k-ventas-hoy").textContent = fmtMxn(ventasHoy);
+   document.getElementById("inicio-k-ventas-total").textContent = fmtMxn(ventasTotal);
+
+   // Un solo pedido (el más reciente) por cada cliente individual
+   const clientesVistos = new Set();
+   const pedidosPorCliente = [];
+   for (const p of pedidos) {
+     const claveCliente = String(p.cliente || "Cliente").trim().toLowerCase();
+     if (!clientesVistos.has(claveCliente)) {
+       clientesVistos.add(claveCliente);
+       pedidosPorCliente.push(p);
+     }
+   }
 
    const tabla = document.getElementById("inicio-recientes-tabla");
-   const top3 = pedidos.slice(0, 3);
-   tabla.innerHTML = top3.length
-     ? top3.map(p => `
+   tabla.innerHTML = pedidosPorCliente.length
+     ? pedidosPorCliente.map(p => `
          <tr>
            <td style="font-weight:700; color:var(--dorado);">${escapeHtml(p.folio || "PED-XXXX")}</td>
            <td>${escapeHtml(p.cliente || "Cliente")}</td>
            <td>${Number(p.piezas || 0)} pzas</td>
            <td style="font-weight:700;">$${Number(p.total || 0).toFixed(2)}</td>
            <td><span class="badge-estado">${escapeHtml(p.estatus || "Entregado")}</span></td>
+           <td>${escapeHtml(p.hora || "--:--")}</td>
+           <td><button type="button" class="btn btn-secundario" style="padding:4px 9px; font-size:0.74rem;" onclick="mostrarToast('Ticket ${escapeHtml(p.folio || "PED-XXXX")}', 'ok')">🧾 Ticket</button></td>
          </tr>`).join("")
-     : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">No hay pedidos registrados.</td></tr>`;
+     : `<tr><td colspan="7" style="text-align:center; color:var(--muted);">No hay pedidos registrados.</td></tr>`;
+
+   const alertasEl = document.getElementById("inicio-alertas-catalogo");
+   const sinImagen = (estado.catalogo || []).filter(item => !item.imagen && !item.foto);
+   if (alertasEl) {
+     alertasEl.innerHTML = sinImagen.length
+       ? `<div class="alerta-catalogo-box"><strong>⚠ ${sinImagen.length} productos sin imagen asignada</strong><div style="opacity:0.85; margin-top:2px;">${escapeHtml(sinImagen.slice(0, 3).map(x => x.nombre || x.producto || "Variedad").join(", "))}</div></div>`
+       : `<div class="alerta-catalogo-box" style="opacity:0.85;">Catálogo sin alertas de imagen pendientes.</div>`;
+   }
+
+   const rankingEl = document.getElementById("inicio-ranking-variedades");
+   const rankingDatos = Array.isArray(adminData.rankingVariedades) ? adminData.rankingVariedades.slice(0, 3) : [];
+   if (rankingEl) {
+     if (rankingDatos.length) {
+       const maxPzas = Math.max(...rankingDatos.map(r => Number(r.piezas || 0)), 1);
+       rankingEl.innerHTML = rankingDatos.map(r => {
+         const pzas = Number(r.piezas || 0);
+         const pct = Math.min(100, Math.round((pzas / maxPzas) * 100));
+         return `
+           <div class="ranking-item">
+             <div class="ranking-meta">
+               <span>${escapeHtml(r.nombre || "Variedad")} — ${pzas} pzas</span>
+               <span>${pct}%</span>
+             </div>
+             <div class="ranking-barra"><div class="ranking-fill" style="width:${pct}%;"></div></div>
+           </div>`;
+       }).join("");
+     } else {
+       rankingEl.innerHTML = `<div style="font-size:0.8rem; opacity:0.75;">Sin ranking de variedades en este corte.</div>`;
+     }
+   }
+ }
+    function exportarPedidosCsvInicio() {
+   const pedidos = estado.esAdmin ? (estado.adminData?.pedidos || []) : (estado.pedidosCliente || []);
+   if (!pedidos.length) {
+     mostrarToast("No hay pedidos para exportar.", "err");
+     return;
+   }
+   const filas = [
+     ["Folio", "Cliente", "Piezas", "Monto", "Estado", "Hora"],
+     ...pedidos.map(p => [p.folio || "", p.cliente || "", Number(p.piezas || 0), Number(p.total || 0).toFixed(2), p.estatus || "", p.hora || ""])
+   ];
+   const csv = filas.map(f => f.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+   const url = URL.createObjectURL(blob);
+   const a = document.createElement("a");
+   a.href = url;
+   a.download = "pedidos-turno.csv";
+   a.click();
+   URL.revokeObjectURL(url);
  }
 
  window.addEventListener("DOMContentLoaded", () => {
