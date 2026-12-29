@@ -45,11 +45,14 @@
 
     /* Bento Grid principal: izquierda (ventas + 3 KPIs + tabla) | derecha (alertas) */
     .inicio-bento {
-      display: grid;
-      grid-template-columns: 1.85fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
+    display: grid;
+    grid-template-columns: 1.85fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .inicio-bento > .inicio-box {
+    height: 100%;
+  }
     .inicio-col-izq { display: flex; flex-direction: column; gap: 16px; }
 
     .inicio-ventas-card {
@@ -145,15 +148,15 @@
     }
 
     body {
-      background:
-        linear-gradient(180deg, rgba(16, 12, 9, 0.72) 0%, rgba(12, 9, 7, 0.86) 100%),
-        url("./fondo-panadería-oscuro.jpeg") center / cover fixed no-repeat;
-      color: var(--texto);
-      min-height: 100vh;
-      padding-bottom: 28px;
-    }
+    background:
+      linear-gradient(180deg, rgba(16, 12, 9, 0.72) 0%, rgba(12, 9, 7, 0.86) 100%),
+      url("./fondo-panaderia-oscuro.jpeg") center / cover fixed no-repeat;
+    color: var(--texto);
+    min-height: 100vh;
+    padding-bottom: 28px;
+  }
 
-    .oculto { display: none !important; }
+    .oculto, #sesion-controles.oculto { display: none !important; }
 
     /* Header */
     header {
