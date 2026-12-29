@@ -389,7 +389,7 @@
         <button type="button" class="nav-btn activo" onclick="activarVistaInicio()">🏠 Inicio</button>
         <button type="button" class="nav-btn" onclick="mostrarToast('Próximo módulo: Hacer Pedido', 'ok')">🥖 Hacer Pedido</button>
         <button type="button" class="nav-btn" onclick="mostrarToast('Próximo módulo: Historial', 'ok')">📜 Historial</button>
-        <button type="button" class="nav-btn" onclick="mostrarToast('Próximo módulo: Panel', 'ok')">📊 Panel</button>
+        <button type="button" class="nav-btn" onclick="activarVistaPanel()">📊 Panel</button>
         <button type="button" class="nav-btn" onclick="mostrarToast('Próximo módulo: Ticket', 'ok')">🧾 Ticket</button>
       </nav>
 
@@ -451,8 +451,7 @@
           </div>
           <div class="inicio-hero-actions">
             <button type="button" class="btn btn-primario" onclick="mostrarToast('Próximo módulo: Hacer Pedido', 'ok')">🥖 NUEVO PEDIDO (+)</button>
-            <button type="button" class="btn btn-secundario" onclick="mostrarToast('Próximo módulo: Panel de Control', 'ok')">📊 Panel de Control</button>
-          </div>
+<button type="button" class="btn btn-secundario" onclick="activarVistaPanelControl()">⚙️ Panel de Control</button>          </div>
         </div>
 
         <div class="inicio-bento">
@@ -531,6 +530,39 @@
         </div>
       </div>
     </section>
+    <section id="vista-panel" class="oculto">
+    <div class="inicio-contenedor">
+      <div class="inicio-hero">
+        <div class="inicio-hero-izq">
+          <h1>Panel de Operación</h1>
+        </div>
+        <div class="inicio-hero-actions">
+          <button type="button" class="btn btn-secundario" onclick="activarVistaInicio()">← Volver a Inicio</button>
+        </div>
+      </div>
+      <div class="inicio-box">
+        <h3>Resumen por cliente y estatus</h3>
+        <p style="font-size:0.85rem; opacity:0.8;">Aquí irá la operación diaria del turno (folios, pendientes y ventas por cliente).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="vista-panel-control" class="oculto">
+    <div class="inicio-contenedor">
+      <div class="inicio-hero">
+        <div class="inicio-hero-izq">
+          <h1>Panel de Control</h1>
+        </div>
+        <div class="inicio-hero-actions">
+          <button type="button" class="btn btn-secundario" onclick="activarVistaInicio()">← Volver a Inicio</button>
+        </div>
+      </div>
+      <div class="inicio-box">
+        <h3>Ajustes avanzados</h3>
+        <p style="font-size:0.85rem; opacity:0.8;">Aquí irán sincronización manual, catálogo/imágenes, usuarios y precios.</p>
+      </div>
+    </div>
+  </section>
   </main>
 
   <div id="modal-legal" class="modal-fondo" onclick="if(event.target.id==='modal-legal')cerrarModalLegal()">
@@ -701,6 +733,8 @@
 
    function activarVistaInicio() {
     document.getElementById("vista-login").classList.add("oculto");
+    document.getElementById("vista-panel")?.classList.add("oculto");
+    document.getElementById("vista-panel-control")?.classList.add("oculto");
     document.getElementById("sesion-controles").classList.remove("oculto");
     document.getElementById("nombre-cliente-header").textContent = estado.cliente?.nombre || estado.usuario;
 
@@ -724,6 +758,24 @@ function cerrarSesion() {
    localStorage.removeItem(CLAVE_SESION);
    location.reload();
  }
+    function ocultarVistasPrincipales() {
+  ["vista-login", "vista-inicio", "vista-panel", "vista-panel-control"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("oculto");
+  });
+}
+
+function activarVistaPanel() {
+  ocultarVistasPrincipales();
+  document.getElementById("vista-panel")?.classList.remove("oculto");
+  mostrarToast("Vista Panel (operación) en construcción", "ok");
+}
+
+function activarVistaPanelControl() {
+  ocultarVistasPrincipales();
+  document.getElementById("vista-panel-control")?.classList.remove("oculto");
+  mostrarToast("Panel de Control (ajustes avanzados) en construcción", "ok");
+}
 
     function obtenerHoraPedido(p) {
   if (!p) return "--:--";
