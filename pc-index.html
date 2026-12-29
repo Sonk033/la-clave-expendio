@@ -726,13 +726,20 @@ function cerrarSesion() {
  }
 
     function obtenerHoraPedido(p) {
-   if (p && p.hora) return String(p.hora);
-   const fuente = p?.fechaHora || p?.createdAt || p?.timestamp || p?.fecha || "";
-   if (!fuente) return "--:--";
-   const d = new Date(fuente);
-   if (isNaN(d.getTime())) return "--:--";
-   return d.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
- }
+  if (!p) return "--:--";
+  if (p.hora) return String(p.hora);
+
+  const fuente = String(p.fechaRegistro || p.fechaHora || p.createdAt || p.timestamp || "").trim();
+  if (!fuente) return "--:--";
+
+  // Si viene como "2026-12-10 15:20" o "2026-12-10 15:20:00"
+  const match = fuente.match(/(\d{1,2}:\d{2})/);
+  if (match) return match[1];
+
+  const d = new Date(fuente);
+  if (isNaN(d.getTime())) return "--:--";
+  return d.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+}
  function renderVistaInicio() {
    const esAdmin = Boolean(estado.esAdmin);
    const adminData = estado.adminData || {};
