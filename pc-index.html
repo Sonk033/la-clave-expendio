@@ -859,7 +859,14 @@ function cerrarSesion() {
    if (s) {
      try {
        estado = JSON.parse(s);
-       if (estado.cliente) activarVistaInicio();
+       if (estado.cliente && estado.esAdmin) {
+  activarVistaInicio();
+} else if (estado.cliente) {
+  localStorage.removeItem(CLAVE_SESION);
+  document.getElementById("vista-login").classList.remove("oculto");
+  document.getElementById("sesion-controles").classList.add("oculto");
+  document.getElementById("top-nav-menu")?.classList.add("oculto");
+}
      } catch (e) {}
    }
  });
