@@ -371,6 +371,13 @@
       color: #b42318;
       border: 1px solid #fca5a5;
     }
+    .panel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .panel-card-acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .panel-dato { font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+  .panel-dato strong { color: var(--texto); }
+  .panel-lista { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; font-size: 0.82rem; }
+  .panel-lista li { padding: 7px 10px; border-radius: 8px; background: rgba(229, 169, 76, 0.1); border: 1px solid rgba(229, 169, 76, 0.24); }
+  @media (max-width: 900px) { .panel-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -524,8 +531,7 @@
           <div id="inicio-ranking-variedades" style="display:flex; flex-direction:column; gap:10px; margin-top:4px;"></div>
           <div style="display:flex; gap:8px; margin-top:auto; padding-top:10px; flex-wrap:wrap;">
             <button type="button" class="btn btn-secundario" style="flex:1;" onclick="exportarPedidosCsvInicio()">⬇ Exportar CSV</button>
-            <button type="button" class="btn btn-secundario" style="flex:1;" onclick="mostrarToast('Sincronización pendiente de conectar', 'ok')">↻ Sincronizar</button>
-          </div>
+<button type="button" class="btn btn-secundario" style="flex:1;" onclick="sincronizarAdminData()">↻ Sincronizar</button>          </div>
         </div>
         </div>
       </div>
@@ -552,14 +558,42 @@
       <div class="inicio-hero">
         <div class="inicio-hero-izq">
           <h1>Panel de Control</h1>
+          <div class="inicio-pills">
+            <span class="inicio-pill" id="pc-estado-endpoint">Endpoint listo</span>
+          </div>
         </div>
         <div class="inicio-hero-actions">
+          <button type="button" class="btn btn-primario" id="btn-pc-sync" onclick="sincronizarAdminData()">↻ Sincronizar ahora</button>
           <button type="button" class="btn btn-secundario" onclick="activarVistaInicio()">← Volver a Inicio</button>
         </div>
       </div>
-      <div class="inicio-box">
-        <h3>Ajustes avanzados</h3>
-        <p style="font-size:0.85rem; opacity:0.8;">Aquí irán sincronización manual, catálogo/imágenes, usuarios y precios.</p>
+
+      <div class="panel-grid">
+        <div class="inicio-box">
+          <div class="inicio-box-head">
+            <h3>Sincronización y Sesión</h3>
+          </div>
+          <p class="panel-dato">
+            <strong>Usuario activo:</strong> <span id="pc-usuario-activo">-</span><br>
+            <strong>Última carga:</strong> <span id="pc-ultima-sync">Sin registro en esta sesión</span><br>
+            <strong>Pedidos en memoria:</strong> <span id="pc-total-pedidos">0</span>
+          </p>
+          <div class="panel-card-acciones">
+            <button type="button" class="btn btn-secundario" onclick="sincronizarAdminData()">↻ Refrescar datos</button>
+            <button type="button" class="btn btn-secundario" onclick="limpiarCacheLocalControl()">🧹 Limpiar caché local</button>
+          </div>
+        </div>
+
+        <div class="inicio-box">
+          <div class="inicio-box-head">
+            <h3>Catálogo e Imágenes</h3>
+          </div>
+          <p class="panel-dato">
+            <strong>Productos cargados:</strong> <span id="pc-total-catalogo">0</span> ·
+            <strong>Sin imagen:</strong> <span id="pc-sin-imagen">0</span>
+          </p>
+          <ul class="panel-lista" id="pc-lista-sin-imagen"></ul>
+        </div>
       </div>
     </div>
   </section>
@@ -730,8 +764,13 @@
       await eventoInstalacionPWA.userChoice;
       eventoInstalacionPWA = null;
     }
-
+    function marcarNavActivo(indice) {
+  document.querySelectorAll("#top-nav-menu .nav-btn").forEach((btn, i) => {
+    btn.classList.toggle("activo", i === indice);
+  });
+}
    function activarVistaInicio() {
+    marcarNavActivo(0);
     document.getElementById("vista-login").classList.add("oculto");
     document.getElementById("vista-panel")?.classList.add("oculto");
     document.getElementById("vista-panel-control")?.classList.add("oculto");
@@ -766,15 +805,78 @@ function cerrarSesion() {
 }
 
 function activarVistaPanel() {
+  marcarNavActivo(3);
   ocultarVistasPrincipales();
   document.getElementById("vista-panel")?.classList.remove("oculto");
   mostrarToast("Vista Panel (operación) en construcción", "ok");
 }
 
 function activarVistaPanelControl() {
+  marcarNavActivo(3);
   ocultarVistasPrincipales();
   document.getElementById("vista-panel-control")?.classList.remove("oculto");
+  renderPanelControl();
   mostrarToast("Panel de Control (ajustes avanzados) en construcción", "ok");
+}
+    function renderPanelControl() {
+  const catalogo = Array.isArray(estado.catalogo) ? estado.catalogo : [];
+  const sinImagen = catalogo.filter(item => !item.imagen && !item.foto && !item.imagenUrl);
+  const pedidos = estado.adminData?.pedidos || [];
+
+  const elUsuario = document.getElementById("pc-usuario-activo");
+  const elPedidos = document.getElementById("pc-total-pedidos");
+  const elCatalogo = document.getElementById("pc-total-catalogo");
+  const elSinImg = document.getElementById("pc-sin-imagen");
+  const elLista = document.getElementById("pc-lista-sin-imagen");
+  const elSync = document.getElementById("pc-ultima-sync");
+  const elEndpoint = document.getElementById("pc-estado-endpoint");
+
+  if (elUsuario) elUsuario.textContent = estado.cliente?.nombre || estado.usuario || "Administrador";
+  if (elPedidos) elPedidos.textContent = pedidos.length;
+  if (elCatalogo) elCatalogo.textContent = catalogo.length;
+  if (elSinImg) elSinImg.textContent = sinImagen.length;
+  if (elSync && estado.ultimaSync) elSync.textContent = estado.ultimaSync;
+  if (elEndpoint) elEndpoint.textContent = CONFIG.appsScriptUrl ? "Apps Script configurado" : "Sin endpoint";
+
+  if (elLista) {
+    elLista.innerHTML = sinImagen.length
+      ? sinImagen.slice(0, 6).map(item => `<li>${escapeHtml(item.nombre || item.producto || item.codigo || "Variedad")}</li>`).join("")
+      : `<li>Todos los productos tienen imagen asignada.</li>`;
+  }
+}
+
+async function sincronizarAdminData() {
+  const btn = document.getElementById("btn-pc-sync");
+  if (btn) btn.disabled = true;
+  try {
+    const res = await llamarBackend({
+      action: "syncAdmin",
+      usuario: estado.usuario,
+      token: estado.token
+    });
+    if (res && res.ok && res.adminData) {
+      estado.adminData = res.adminData;
+      if (Array.isArray(res.catalogo)) estado.catalogo = res.catalogo;
+      estado.ultimaSync = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      localStorage.setItem(CLAVE_SESION, JSON.stringify(estado));
+      renderVistaInicio();
+      renderPanelControl();
+      mostrarToast("Datos sincronizados con el servidor.", "ok");
+    } else {
+      estado.ultimaSync = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " (sin cambios)";
+      renderPanelControl();
+      mostrarToast(res?.error || "El backend no devolvió datos nuevos; se conservó la sesión actual.", "err");
+    }
+  } catch (err) {
+    mostrarToast("Error al sincronizar: " + err.message, "err");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function limpiarCacheLocalControl() {
+  localStorage.removeItem("panaderia_tema");
+  mostrarToast("Preferencia de tema limpiada; la sesión activa se mantuvo.", "ok");
 }
 
     function obtenerHoraPedido(p) {
