@@ -343,7 +343,7 @@
         </div>
       </div>
 
-      <nav class="top-nav">
+      <nav id="top-nav-menu" class="top-nav oculto">
         <button type="button" class="nav-btn activo" onclick="activarVistaInicio()">🏠 Inicio</button>
         <button type="button" class="nav-btn" onclick="mostrarToast('Próximo módulo: Hacer Pedido', 'ok')">🥖 Hacer Pedido</button>
         <button type="button" class="nav-btn" onclick="mostrarToast('Próximo módulo: Historial', 'ok')">📜 Historial</button>
@@ -645,22 +645,28 @@
       eventoInstalacionPWA = null;
     }
 
-    function activarVistaInicio() {
-      document.getElementById("vista-login").classList.add("oculto");
-      document.getElementById("sesion-controles").classList.remove("oculto");
-      document.getElementById("nombre-cliente-header").textContent = estado.cliente?.nombre || estado.usuario;
+   function activarVistaInicio() {
+    document.getElementById("vista-login").classList.add("oculto");
+    document.getElementById("sesion-controles").classList.remove("oculto");
+    document.getElementById("nombre-cliente-header").textContent = estado.cliente?.nombre || estado.usuario;
 
-      const vistaInicio = document.getElementById("vista-inicio");
-      if (estado.esAdmin) {
-        vistaInicio.classList.remove("oculto");
-        renderVistaInicio();
-      } else {
-        vistaInicio.classList.add("oculto");
-        mostrarToast("Acceso de cliente iniciado (vista en construcción)", "ok");
-      }
+    const navMenu = document.getElementById("top-nav-menu");
+    if (navMenu) navMenu.classList.remove("oculto");
+
+    const vistaInicio = document.getElementById("vista-inicio");
+    if (estado.esAdmin) {
+      vistaInicio.classList.remove("oculto");
+      renderVistaInicio();
+    } else {
+      vistaInicio.classList.add("oculto");
+      mostrarToast("Acceso de cliente iniciado (vista en construcción)", "ok");
     }
+  }
 
- function cerrarSesion() {
+function cerrarSesion() {
+   const navMenu = document.getElementById("top-nav-menu");
+   if (navMenu) navMenu.classList.add("oculto");
+   document.getElementById("sesion-controles").classList.add("oculto");
    localStorage.removeItem(CLAVE_SESION);
    location.reload();
  }
